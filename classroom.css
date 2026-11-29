@@ -43,3 +43,7 @@ dialog:has(.polarCoast){width:min(900px,96vw);background:#f9fbfa}.polarCoast .po
 .coverCopy .stepNext{background:#ffffff26;color:#fff;font-weight:600;font-size:14px;padding:7px 16px 7px 8px;border:1px solid #ffffff55}
 .coverCopy .stepNext b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ffffff33;font-size:13px}
 .coverCopy .stepNext small{opacity:.8;font-weight:400}
+
+/* 사진 크게 보기: 사진 전체가 잘리지 않고 보이게 */
+.galleryStage{position:relative}
+.galleryStage .photoLarge{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain}
