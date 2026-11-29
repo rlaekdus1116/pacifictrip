@@ -75,3 +75,6 @@ dialog>button:first-child{float:right}
 .leadRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 12px}
 .leadBtn{display:inline-block;background:#ffc95c;color:#123b40;font-weight:800;padding:12px 20px;border-radius:12px;text-decoration:none}
 #leadState{color:#0f5a52;font-weight:650}
+
+#miniQR{background:#fff;padding:5px;border-radius:10px;width:104px;flex:none;cursor:zoom-in}#miniQR svg{display:block;width:100%;height:auto}
+.studentLink>div:first-child{flex:1;min-width:200px}

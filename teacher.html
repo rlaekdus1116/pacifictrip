@@ -1,11 +1,11 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>교사용 · 태평양 탐험</title><link rel="stylesheet" href="teacher.css?v=4"></head><body>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>교사용 · 태평양 탐험</title><link rel="stylesheet" href="teacher.css?v=5"></head><body>
 <header class="top"><div><small>태평양 탐험 · 교사용</small><h1>우리 반 탐험 교실</h1></div><span id="modeBadge"></span></header>
 <section id="gate"><h2>교사 화면</h2><form id="gateForm"><label>교사 암호<input id="gateCode" type="password" autocomplete="off" required></label><button>들어가기</button></form><p id="gateMsg" role="status"></p></section>
 <main id="board" hidden>
 <section class="roomBar"><label>수업 반<select id="rooms"></select></label><form id="create"><label>새 반 이름<input id="roomName" maxlength="50" required placeholder="예: 201반"></label><button>반 만들기</button></form></section>
 <div id="notice" role="status"></div>
 <section id="roomView" hidden>
- <div class="studentLink"><div><strong id="classTitle"></strong><a id="studentURL" target="_blank" rel="noopener"></a></div><div class="linkTools"><button id="showQR">QR 크게 띄우기</button><button id="copy" class="ghost">링크 복사</button></div></div>
+ <div class="studentLink"><div><strong id="classTitle"></strong><a id="studentURL" target="_blank" rel="noopener"></a></div><button id="miniQR" aria-label="입장 QR 크게 띄우기"></button><div class="linkTools"><button id="showQR">QR 크게 띄우기</button><button id="copy" class="ghost">링크 복사</button></div></div>
  <div class="tiles">
   <div><small>참여</small><b id="tJoined">0</b><span>명</span></div>
   <div><small>지금 접속</small><b id="tOnline">0</b><span>명</span></div>
@@ -23,4 +23,4 @@
 <dialog id="enlarged"><button id="closePost" class="ghost" aria-label="닫기">닫기</button><h2></h2><img alt=""><p></p><div class="pager"><button id="prevPost" class="ghost">이전</button><span id="postPage"></span><button id="nextPost">다음</button></div></dialog>
 <dialog id="qrDialog"><button id="closeQR" class="ghost" aria-label="닫기">닫기</button><h2 id="qrTitle"></h2><div id="qrBox"></div><p id="qrURL"></p></dialog>
 <dialog id="bigDialog"><button id="closeBig" class="ghost" aria-label="닫기">닫기</button><h2 id="bigTitle"></h2><div id="bigBody"></div></dialog>
-<script src="vendor/qrcode.js?v=4"></script><script src="firebase-config.js?v=4"></script><script src="class-store.js?v=4"></script><script type="module" src="teacher.js?v=4"></script></body></html>
+<script src="vendor/qrcode.js?v=5"></script><script src="firebase-config.js?v=5"></script><script src="class-store.js?v=5"></script><script type="module" src="teacher.js?v=5"></script></body></html>

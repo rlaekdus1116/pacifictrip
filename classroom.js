@@ -12,6 +12,10 @@
   const send=()=>{if(!st)return;const i=tabKeys.indexOf(view.tab),raise=on&&i>open?i:null;if(raise!==null)open=raise;st.setLead(room,{on,tab:view.tab,place:view.place,id:Date.now()},raise).catch(e=>{console.warn(e);toast('학생 화면에 보내지 못했어. 연결을 확인해 줘.')})};
   window.addEventListener('atlas-view',e=>{view=e.detail;if(on)send()});
   btn.onclick=()=>{on=!on;paint();send()};paint();
+  /* 입장 QR을 항상 띄워 둔다 (나갔던 학생이 다시 들어오게) · 누르면 크게/작게 */
+  const qr=document.createElement('button');qr.type='button';qr.id='leadQR';qr.setAttribute('aria-label','학생 입장 QR 크게 보기');document.body.append(qr);
+  qr.onclick=()=>qr.classList.toggle('big');
+  const lib=document.createElement('script');lib.src='vendor/qrcode.js';lib.onload=()=>{const u=new URL('./',location.href);u.searchParams.set('room',room);const q=qrcode(0,'M');q.addData(u.href);q.make();qr.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})+'<span>입장 QR</span>'};document.head.append(lib);
   ClassStore.open().then(async s=>{st=s;const info=await s.getRoom(room);if(!info){label.textContent='반 링크를 다시 확인해 주세요';return}bar.querySelector('b').textContent=info.name+' · 선생님 진행 화면';s.watchRoom(room,d=>{open=Math.max(open,Number(d.open)||0)})});
   return;
  }

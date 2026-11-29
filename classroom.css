@@ -65,3 +65,9 @@ body.following #atlas aside::before{content:"선생님과 같이 보는 중";dis
 
 .borderNote{font-size:11px;color:#5b7a80;text-align:right;white-space:nowrap;font-style:italic;pointer-events:none}
 #map.satellite .borderNote{color:#fff;text-shadow:0 1px 3px #000}
+
+#leadQR{position:fixed;right:14px;bottom:14px;z-index:61;width:112px;padding:6px 6px 3px;border-radius:12px;background:#fff;box-shadow:0 6px 24px #0003;cursor:zoom-in}
+#leadQR svg{display:block;width:100%;height:auto}
+#leadQR span{display:block;font-size:12px;font-weight:800;color:#123b40;text-align:center}
+#leadQR.big{width:min(70vh,70vw);right:50%;bottom:50%;transform:translate(50%,50%);padding:16px;cursor:zoom-out;box-shadow:0 0 0 100vmax #0b2a31cc}
+#leadQR.big span{font-size:22px;padding-top:6px}

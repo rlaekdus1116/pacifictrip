@@ -194,6 +194,7 @@ function choose(){
  room=el('rooms').value;el('roomView').hidden=!room;if(!room){if(stopWatch)stopWatch();stopWatch=null;return}
  el('moveStatus').textContent='';selected='';last='';latest=[];render();el('classTitle').textContent=el('rooms').selectedOptions[0].textContent;
  const href=studentLink();el('studentURL').href=href;el('studentURL').textContent=href;watch();
+ if(window.qrcode){const q=qrcode(0,'M');q.addData(href);q.make();el('miniQR').innerHTML=q.createSvgTag({cellSize:4,margin:1,scalable:true})}
  if(stopRoom)stopRoom();const code=room;openStage=0;stageBar();stopRoom=store.watchRoom(code,d=>{if(code!==room)return;openStage=Math.max(0,Math.min(4,Number(d.open)||0));stageBar();el('leadState').textContent=d.lead?.on?'같이 보기 켜짐 · 학생 화면이 선생님 화면을 따라가는 중':''});
 }
 async function init(target){
@@ -211,6 +212,7 @@ el('showQR').onclick=()=>{
  el('qrDialog').showModal();
 };
 el('closeQR').onclick=()=>el('qrDialog').close();
+el('miniQR').onclick=()=>el('showQR').click();
 async function open(){
  el('gate').hidden=true;el('board').hidden=false;
  store=await ClassStore.open(ok=>{el('notice').textContent=ok?'':'Firebase 연결이 끊겼어요. 다시 연결되면 자동으로 이어져요.'});
