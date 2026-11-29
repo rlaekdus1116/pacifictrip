@@ -1,0 +1,65 @@
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#133742;background:#f1f5f2;margin:0}
+h1,h2,h3{margin:0;text-wrap:balance}
+.top{background:#113842;color:#fff;padding:18px max(4vw,16px);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top h1{font-size:26px}.top small{opacity:.8}
+#modeBadge{font-size:13px;background:#ffffff22;padding:4px 10px;border-radius:12px;white-space:nowrap}
+main{max-width:1320px;margin:auto;padding:20px}
+button{padding:11px 16px;border:0;border-radius:10px;background:#115861;color:#fff;font:inherit;font-weight:650;cursor:pointer}
+button.ghost{background:#e2ece8;color:#164a50}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffc95c;outline-offset:2px}
+input,select{font:inherit;border:1px solid #aec7c5;border-radius:9px;padding:10px;min-width:110px;background:#fff;color:inherit}
+label{display:grid;gap:4px;font-size:14px}
+#gate{max-width:380px;margin:12vh auto;background:#fff;padding:28px;border-radius:16px}#gate h2{margin-bottom:12px}#gate form{display:flex;gap:10px;align-items:end;flex-wrap:wrap}#gateMsg{color:#a5332b}
+.roomBar,.roomBar form{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+#notice:not(:empty){margin:12px 0;padding:10px 14px;background:#fff3d6;border-radius:10px}
+.studentLink{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#dfeee8;padding:16px 18px;border-radius:14px;margin:16px 0}
+.studentLink strong{display:block;font-size:20px}.studentLink a{color:#14626c;word-break:break-all;font-size:14px}
+.linkTools{display:flex;gap:8px;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(110px,1fr)) minmax(260px,2.2fr);gap:12px;margin-bottom:14px}
+.tiles>div{background:#fff;border-radius:14px;padding:14px 18px}
+.tiles small{display:block;color:#51696f;font-size:13px}.tiles b{font-size:38px;line-height:1.1;font-variant-numeric:tabular-nums}.tiles span{margin-left:3px;color:#51696f}
+.voteRow{display:grid;grid-template-columns:7.5em 1fr 3.2em;align-items:center;gap:8px;margin-top:7px;font-size:15px}.voteRow i{display:block;height:16px;min-width:3px;border-radius:8px;background:#1d7a74;transition:width .5s}.voteRow:nth-child(2) i{background:#e0a02f}.voteRow b{font-size:16px;text-align:right}
+#tVote:empty::after{content:"아직 고른 학생이 없어요";color:#7b9092;font-size:14px}
+.pacing{background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:14px}.pacing h2{font-size:18px;margin-bottom:8px}
+.paceBar{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.paceBar a{color:#14626c;padding:11px 4px}
+#moveStatus{margin:8px 0 0;min-height:1.5em;color:#0f5a52;font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:18px 0 12px}.tabs span{flex:1}
+.tabs [data-view]{background:#e2ece8;color:#164a50;border-radius:22px;padding:10px 18px}.tabs [aria-selected=true]{background:#113842;color:#fff}
+.view{background:#fff;border-radius:14px;padding:18px}
+/* 진행 현황 */
+.lane{display:grid;grid-template-columns:52px 9.5em 1fr;align-items:start;gap:10px;padding:10px 0;border-top:1px solid #e2ebe6}.lane:first-child{border-top:0}
+.lane>b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#e3ece8;color:#52706f;font-size:22px}
+.lane.has>b{background:#ffc95c;color:#123b40}
+.lane>strong{padding-top:9px}.lane>strong small{display:block;font-weight:500;color:#5d7577}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding-top:5px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#eef4f0;color:#173d44;border-radius:20px;padding:6px 12px;font-weight:600;font-size:15px}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:#b9c7c4}.chip.on::before{background:#22a56a}
+.chip.wait{background:#fff0cf}.chip[aria-pressed=true]{outline:3px solid #115861}
+.chip em{font-style:normal;font-weight:500;font-size:12px;color:#8a5a00}
+.legend{font-size:13px;color:#5d7577;margin:10px 0 0}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22a56a;margin:0 4px 0 10px}.legend i.off{background:#b9c7c4}
+/* 질문별 */
+.answerBar{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.check{display:flex;align-items:center;gap:6px;padding:11px 0;font-size:15px}.check input{min-width:0;width:18px;height:18px}
+#answerMeta{margin:10px 0;color:#445f63}
+#answers,#bigBody{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.answer{background:#f3f7f3;border-radius:12px;padding:12px 14px;border-left:5px solid #1d7a74}
+.answer.draft{border-left-color:#c9d6d2}.answer p{margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}.answer small{color:#55706f}.answer img{display:block;width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+#bigDialog{width:min(1500px,96vw);max-height:94dvh}#bigBody{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}#bigBody .answer p{font-size:22px;line-height:1.45}#bigTitle{font-size:28px;margin-bottom:14px}
+/* 학생별 */
+.rosterLayout{display:grid;grid-template-columns:minmax(200px,1fr) 2.6fr;gap:18px}
+.studentRow{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;color:#24434a;background:#f3f7f3;margin:4px 0;font-weight:500}.studentRow[aria-pressed=true]{background:#d3e9e3}.studentRow span{font-size:13px;color:#55706f;text-align:right}
+#notebook section{border-top:1px solid #d8e5df;margin-top:14px;padding-top:10px}#notebook p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}#notebook h3{font-size:16px}
+.screenPreview img{display:block;max-width:min(400px,100%);max-height:200px;object-fit:contain;border-radius:8px}.screenPreview strong{display:block;margin:5px 0}
+/* 사진 발표 */
+#posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+#posts button{text-align:left;background:#eef4f0;color:#193e46;padding:8px;font-weight:500}#posts img{width:100%;height:120px;object-fit:cover;border-radius:7px}#posts strong,#posts span{display:block;overflow-wrap:anywhere}
+dialog{border:0;border-radius:16px;padding:22px;color:inherit}dialog::backdrop{background:#0b2a31b3}
+dialog>button:first-child{float:right}
+#enlarged{width:min(1100px,95vw)}#enlarged img{width:100%;max-height:58dvh;object-fit:contain;background:#0e2d34;border-radius:10px}#enlarged h2{font-size:24px;margin-bottom:10px}#enlarged p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(22px,2.6vw,34px);line-height:1.4;font-weight:650;margin:14px 0}
+.pager{display:flex;justify-content:space-between;align-items:center}
+#qrDialog{width:min(600px,94vw);text-align:center}#qrBox svg{width:min(440px,80vw);height:auto}#qrURL{word-break:break-all;font-size:16px}
+.empty{color:#6c8284;margin:6px 0}
+@media(max-width:800px){main{padding:12px}.tiles{grid-template-columns:repeat(3,1fr)}.voteTile{grid-column:1/-1}.rosterLayout{grid-template-columns:1fr}.rosterLayout>section{max-height:240px;overflow:auto}.lane{grid-template-columns:40px 1fr}.lane>b{width:36px;height:36px;font-size:18px}.lane .chips{grid-column:1/-1}.tiles b{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

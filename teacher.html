@@ -1,0 +1,25 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>교사용 · 태평양 탐험</title><link rel="stylesheet" href="teacher.css"></head><body>
+<header class="top"><div><small>태평양 탐험 · 교사용</small><h1>우리 반 탐험 교실</h1></div><span id="modeBadge"></span></header>
+<section id="gate"><h2>교사 화면</h2><form id="gateForm"><label>교사 암호<input id="gateCode" type="password" autocomplete="off" required></label><button>들어가기</button></form><p id="gateMsg" role="status"></p></section>
+<main id="board" hidden>
+<section class="roomBar"><label>수업 반<select id="rooms"></select></label><form id="create"><label>새 반 이름<input id="roomName" maxlength="50" required placeholder="예: 201반"></label><button>반 만들기</button></form></section>
+<div id="notice" role="status"></div>
+<section id="roomView" hidden>
+ <div class="studentLink"><div><strong id="classTitle"></strong><a id="studentURL" target="_blank" rel="noopener"></a></div><div class="linkTools"><button id="showQR">QR 크게 띄우기</button><button id="copy" class="ghost">링크 복사</button></div></div>
+ <div class="tiles">
+  <div><small>참여</small><b id="tJoined">0</b><span>명</span></div>
+  <div><small>지금 접속</small><b id="tOnline">0</b><span>명</span></div>
+  <div><small>사진 발표</small><b id="tPosted">0</b><span>명</span></div>
+  <div class="voteTile"><small>마을 차량 회의 · 첫 번째 선택</small><div id="tVote"></div></div>
+ </div>
+ <section class="pacing"><h2>활동 이동</h2><div class="paceBar"><label>이동할 곳<select id="targetActivity"></select></label><button id="moveAll">반 전체 이동</button><button id="moveOne" class="ghost" disabled>선택한 학생 이동</button><a id="previewActivity" target="_blank" rel="noopener">학생 화면 미리보기</a></div><p id="moveStatus" role="status"></p></section>
+ <nav class="tabs" role="tablist"><button data-view="progress" aria-selected="true">진행 현황</button><button data-view="answers">질문별 모아보기</button><button data-view="students">학생별 수첩</button><button data-view="posts">사진 발표</button><span></span><button id="csv" class="ghost">엑셀로 내려받기</button></nav>
+ <section id="view-progress" class="view"><div id="lanes"></div></section>
+ <section id="view-answers" class="view" hidden><div class="answerBar"><label>질문<select id="question"></select></label><label class="check"><input type="checkbox" id="hideNames"> 이름 가리기</label><button id="bigAnswers" class="ghost">크게 띄우기</button></div><p id="answerMeta"></p><div id="answers"></div></section>
+ <section id="view-students" class="view" hidden><div class="rosterLayout"><section><h2 id="count">학생 수첩</h2><div id="roster"></div></section><article id="notebook" aria-live="polite"></article></div></section>
+ <section id="view-posts" class="view" hidden><div id="posts"></div></section>
+</section></main>
+<dialog id="enlarged"><button id="closePost" class="ghost" aria-label="닫기">닫기</button><h2></h2><img alt=""><p></p><div class="pager"><button id="prevPost" class="ghost">이전</button><span id="postPage"></span><button id="nextPost">다음</button></div></dialog>
+<dialog id="qrDialog"><button id="closeQR" class="ghost" aria-label="닫기">닫기</button><h2 id="qrTitle"></h2><div id="qrBox"></div><p id="qrURL"></p></dialog>
+<dialog id="bigDialog"><button id="closeBig" class="ghost" aria-label="닫기">닫기</button><h2 id="bigTitle"></h2><div id="bigBody"></div></dialog>
+<script src="vendor/qrcode.js"></script><script src="firebase-config.js"></script><script src="class-store.js"></script><script type="module" src="teacher.js"></script></body></html>

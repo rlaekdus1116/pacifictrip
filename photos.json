@@ -1,0 +1,239 @@
+{
+  "오스트레일리아": [
+    {
+      "src": "photos/0.webp",
+      "caption": "울루루 · 오스트레일리아 내륙",
+      "page": "https://en.wikipedia.org/wiki/Uluru",
+      "filePage": "https://commons.wikimedia.org/wiki/File:ULURU.jpg",
+      "title": "Uluru"
+    }
+  ],
+  "뉴질랜드": [
+    {
+      "src": "photos/1.webp",
+      "caption": "밀퍼드사운드 · 뉴질랜드 남섬",
+      "page": "https://en.wikipedia.org/wiki/Milford_Sound",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Milford_Sound_%28New_Zealand%29.JPG",
+      "title": "Milford Sound"
+    }
+  ],
+  "시드니": [
+    {
+      "src": "photos/2.webp",
+      "caption": "시드니 오페라 하우스",
+      "page": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_2026.jpg",
+      "title": "Sydney Opera House"
+    }
+  ],
+  "멜버른": [
+    {
+      "src": "photos/3.webp",
+      "caption": "플린더스 스트리트역 · 멜버른",
+      "page": "https://en.wikipedia.org/wiki/Flinders_Street_railway_station",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Flinders_Station_and_trams.jpg",
+      "title": "Flinders Street railway station"
+    }
+  ],
+  "오클랜드": [
+    {
+      "src": "photos/4.webp",
+      "caption": "오클랜드",
+      "page": "https://en.wikipedia.org/wiki/Auckland",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Auckland_skyline_-_May_2024_%282%29.jpg",
+      "title": "Auckland"
+    }
+  ],
+  "투발루": [
+    {
+      "src": "photos/5.webp",
+      "caption": "푸나푸티 · 투발루",
+      "page": "https://en.wikipedia.org/wiki/Funafuti",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Funafuti_airport_-_Fiji_Airways.jpg",
+      "title": "Funafuti"
+    }
+  ],
+  "사막": [
+    {
+      "src": "photos/6.webp",
+      "caption": "그레이트샌디 사막",
+      "page": "https://en.wikipedia.org/wiki/Great_Sandy_Desert",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Great_Sandy_Desert%2C_Australia.jpg",
+      "title": "Great Sandy Desert"
+    },
+    {
+      "src": "photos/nature-4.webp",
+      "caption": "심프슨 사막 · 바람이 쌓은 붉은 모래언덕",
+      "page": "https://commons.wikimedia.org/wiki/File:Red_dune_in_Simpson_Desert_Regional_Reserve,_Australia.jpg",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Red_dune_in_Simpson_Desert_Regional_Reserve,_Australia.jpg",
+      "credit": "nievedee · CC BY-SA 4.0",
+      "description": "Red sand dune in Simpson Desert Regional Reserve, Australia"
+    },
+    {
+      "src": "photos/nature-5.webp",
+      "caption": "그레이트샌디 사막 · 위에서 본 사막의 무늬",
+      "page": "https://commons.wikimedia.org/wiki/File:Great_Sandy_Scars.jpg",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Great_Sandy_Scars.jpg",
+      "credit": "Landsat 7 · Public domain",
+      "description": "Great Sandy Scars. – In a small corner of the vast Great Sandy Desert in Western Australia, large sand dunes -the only sand in this desert of scrub and rock- appear as lines stretching from left to right. The light-colored fan shapes are scars from wildfires."
+    }
+  ],
+  "중앙 저지의 평원": [
+    {
+      "src": "photos/7.webp",
+      "caption": "머럼비지강 유역 · 중앙 저지 남부",
+      "page": "https://en.wikipedia.org/wiki/Riverina",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Murrumbidgee_River_in_Wagga_Wagga.jpg",
+      "title": "Riverina"
+    },
+    {
+      "src": "photos/nature-6.webp",
+      "caption": "리베리나 · 넓고 평평한 목초지",
+      "page": "https://commons.wikimedia.org/wiki/File:The_Long_Paddock_-_Flickr_-_jeans_Photos.jpg",
+      "filePage": "https://commons.wikimedia.org/wiki/File:The_Long_Paddock_-_Flickr_-_jeans_Photos.jpg",
+      "credit": "Jean and Fred from  Perth, Australia · CC BY 2.0",
+      "description": "During my travels from Perth to Brisbane last October, we came across some cattle in \"The Long Paddock\".\nThe Long Paddock\nThe modern Cobb Highway follows part of the great network of stock routes that became known as “The Long Paddock” – a historic web of tracks and trails linking stock-breeding areas of inland NSW and Queensland with emerging markets in Victoria.\nIt also provided an escape route from drought when the seasons failed. The Long Paddock is still a working stock route which provides us with a link to times and landscapes that are long since altered. Unlike the early travellers and drovers who traversed the often harsh and unforgiving plains of the Riverina on horseback, coach or bike, we now see the world from the comfort of air-conditioned cars.\"\n\nExplored: Apr 28, 2012 #217"
+    }
+  ],
+  "그레이트디바이딩산맥": [
+    {
+      "src": "photos/8.webp",
+      "caption": "블루마운틴스 · 산맥의 일부",
+      "page": "https://en.wikipedia.org/wiki/Blue_Mountains_(New_South_Wales)",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Three_Sisters_Sunset.jpg",
+      "title": "Blue Mountains (New South Wales)"
+    },
+    {
+      "src": "photos/nature-7.webp",
+      "caption": "블루마운틴스 · 제이미슨 계곡",
+      "page": "https://commons.wikimedia.org/wiki/File:Blue_Mountains_National_Park_(AU),_Jamison_Valley_--_2019_--_1874.jpg",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Blue_Mountains_National_Park_(AU),_Jamison_Valley_--_2019_--_1874.jpg",
+      "credit": "Dietmar Rabich · CC BY-SA 4.0",
+      "description": "Jamison Valley, Blue Mountains National Park, New South Wales, AustraliaThe Blue Mountains National Park is located west of Sydney and is one of Australia’s most famous natural areas. Its history is closely linked to Aboriginal culture, particularly that of the Gundungurra and Darug peoples, who have inhabited the area for tens of thousands of years and have a spiritual connection to the landscape.For European settlers, the rugged sandstone plateaus were long considered an insurmountable obstacle. It was not until 1813 that Gregory Blaxland, William Lawson, and William Charles Wentworth succeeded in crossing the mountains, opening the way for the development of the Australian hinterland.In the 19th century, parts of the region were used for logging and mining, while at the same time its scenic appeal was discovered. In 1959, the Blue Mountains National Park was officially established to protect the unique eucalyptus vegetation, deep gorges, and waterfalls.In 2000, UNESCO declared the area part of the Greater Blue Mountains Area a World Heritage Site. Today, the park stands for nature conservation, tourism, and recognition of Australia’s indigenous cultural history."
+    },
+    {
+      "src": "photos/nature-8.webp",
+      "caption": "블루마운틴스 · 그로스 계곡",
+      "page": "https://commons.wikimedia.org/wiki/File:Grose_Valley,_NSW,_Australia_-_April_2013.jpg",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Grose_Valley,_NSW,_Australia_-_April_2013.jpg",
+      "credit": "Diliff · CC BY-SA 3.0",
+      "description": "A 2 x 9 segment panorama of the Grose Valley as viewed from the Rodreguez Pass near Govett's Leap, Blackheath in the Blue Mountains of New South Wales, Australia."
+    }
+  ],
+  "대찬정분지": [
+    {
+      "src": "photos/9.webp",
+      "caption": "달하우지 샘 · 분지의 지하수가 솟는 곳",
+      "page": "https://en.wikipedia.org/wiki/Dalhousie_Springs",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Dalhousie_Springs_in_Witjira_National_Park_-_steps_into_the_warm_water.JPG",
+      "title": "Dalhousie Springs"
+    },
+    {
+      "src": "photos/nature-9.webp",
+      "caption": "카워드 스프링스 · 건조한 땅의 지하수",
+      "page": "https://commons.wikimedia.org/wiki/File:Coward_Springs(GN05680).jpg",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Coward_Springs(GN05680).jpg",
+      "credit": "\nCaptain Frank Hurley · CC0",
+      "description": "\nTwo men are bathing in a bore at Coward Springs. Coward Springs is located in South Australia. A government bore was completed on 16 July 1886. It was 400 feet deep and the artesian water rose 15 feet into the air from the bore. The salty water from the Great Artesian Basin had quickly corroded the bore head and bore casing and so by the 1920s millions of gallons of water flowed without control over the dry gibber plains, creating a wetland. A large pool formed where water bubbled from the corroded bore and was popular with railway passengers, crew, residents and locals alike. This image is part of a series of photographs taken by Captain Frank Hurley in 1935."
+    },
+    {
+      "src": "photos/nature-10.webp",
+      "caption": "타고민다 · 지하수를 이용한 옛 발전 시설",
+      "page": "https://commons.wikimedia.org/wiki/File:ThargomindahHydro.jpg",
+      "filePage": "https://commons.wikimedia.org/wiki/File:ThargomindahHydro.jpg",
+      "credit": "user:kdliss · CC BY-SA 3.0",
+      "description": "Hot water bore hole into the Great Artesian Basin in Thargomindah."
+    }
+  ],
+  "대보초": [
+    {
+      "src": "photos/10.webp",
+      "caption": "대보초",
+      "page": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+      "filePage": "https://commons.wikimedia.org/wiki/File:ISS-45_StoryOfWater%2C_Great_Barrier_Reef%2C_Australia.jpg",
+      "title": "Great Barrier Reef"
+    },
+    {
+      "src": "photos/nature-0.webp",
+      "caption": "플린 리프 · 물속에 펼쳐진 산호 군락",
+      "page": "https://commons.wikimedia.org/wiki/File:Coral_Outcrop_Flynn_Reef.jpg",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Coral_Outcrop_Flynn_Reef.jpg",
+      "credit": "Toby Hudson · CC BY-SA 3.0",
+      "description": "A variety of corals form an outcrop on Flynn Reef, part of the Great Barrier Reef near Cairns, Queensland, Australia."
+    },
+    {
+      "src": "photos/nature-1.webp",
+      "caption": "노먼 리프 · 산호가 만든 바다 생물의 집",
+      "page": "https://commons.wikimedia.org/wiki/File:Coral_community_at_Norman_Reef.jpg",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Coral_community_at_Norman_Reef.jpg",
+      "credit": "Rebecca Jackson · CC BY-SA 4.0",
+      "description": "Diverse coral community at Norman Reef in the northern Great Barrier Reef, Australia"
+    },
+    {
+      "src": "photos/nature-2.webp",
+      "caption": "산호 백화 · 하얗게 변한 산호",
+      "page": "https://commons.wikimedia.org/wiki/File:Coral_Reef_Bleaching.jpg",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Coral_Reef_Bleaching.jpg",
+      "credit": "Jay Galvin · CC BY 2.0",
+      "description": "Great Barrier Reef Bleaching"
+    },
+    {
+      "src": "photos/nature-3.webp",
+      "caption": "대보초 · 숨을 쉬러 올라가는 바다거북",
+      "page": "https://commons.wikimedia.org/wiki/File:Green_turtle_swimming_out_for_a_breath_at_the_GBR.jpg",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Green_turtle_swimming_out_for_a_breath_at_the_GBR.jpg",
+      "credit": "Ppmh21 · CC BY-SA 4.0",
+      "description": "Freedom of swimming out in the open"
+    }
+  ],
+  "뉴질랜드 북섬": [
+    {
+      "src": "photos/11.webp",
+      "caption": "나우루호에 화산 · 북섬",
+      "page": "https://en.wikipedia.org/wiki/Mount_Ngauruhoe",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Le_Ngauruhoe_et_le_Ruapehu_vus_du_sommet_du_Tongariro.jpg",
+      "title": "Mount Ngauruhoe"
+    },
+    {
+      "src": "photos/nature-11.webp",
+      "caption": "로토루아 · 뜨거운 물과 증기가 솟는 포후투 간헐천",
+      "page": "https://commons.wikimedia.org/wiki/File:Pohutu_Geyser,_Rotorua.jpg",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Pohutu_Geyser,_Rotorua.jpg",
+      "credit": "Archives New Zealand · CC BY 2.0",
+      "description": "Archives New Zealand reference: AEFZ 22625 W5727 2598 / 3103/0163"
+    },
+    {
+      "src": "photos/nature-12.webp",
+      "caption": "와이오타푸 · 레이디 녹스 간헐천",
+      "page": "https://commons.wikimedia.org/wiki/File:Lady_Knox_Geyser_Wai-o-tapu_in_2010.jpg",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Lady_Knox_Geyser_Wai-o-tapu_in_2010.jpg",
+      "credit": "Pierre André Leclercq · CC BY 4.0",
+      "description": "Lady Knox Geyser' in  Waiotapu.-   Rotorua,  New Zealand."
+    }
+  ],
+  "뉴질랜드 남섬": [
+    {
+      "src": "photos/12.webp",
+      "caption": "프란츠요제프 빙하 · 남섬",
+      "page": "https://en.wikipedia.org/wiki/Franz_Josef_Glacier",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Franz_josef_Glacier_LC0250.jpg",
+      "title": "Franz Josef Glacier"
+    },
+    {
+      "src": "photos/nature-13.webp",
+      "caption": "태즈먼 빙하 · 산 사이를 흐르는 얼음",
+      "page": "https://commons.wikimedia.org/wiki/File:Tasman_Glacier_LC0251.jpg",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Tasman_Glacier_LC0251.jpg",
+      "credit": "Jörg Hempel · CC BY-SA 3.0 de",
+      "description": "Tasman Glacier and Tasman Lake, New Zealand"
+    },
+    {
+      "src": "photos/nature-14.webp",
+      "caption": "태즈먼 호수 · 빙하 앞에 생긴 호수",
+      "page": "https://commons.wikimedia.org/wiki/File:Tasman_Lake_panorama_(03-05-06-07).jpg",
+      "filePage": "https://commons.wikimedia.org/wiki/File:Tasman_Lake_panorama_(03-05-06-07).jpg",
+      "credit": "Krzysztof Golik, panorama merge and fix Cart · CC BY-SA 4.0",
+      "description": "Panorama of Tasman Lake in Aoraki/Mount Cook National Park, South Island of New Zealand."
+    }
+  ]
+}
