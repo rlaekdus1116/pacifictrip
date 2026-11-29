@@ -1,6 +1,6 @@
 /* 학급 기록 저장소 — Firebase(Firestore) 또는 체험 모드(이 브라우저 localStorage)
    Firestore 구조
-     ocRooms/{code}                     { name, created, moveAll:{id,activity} }
+     ocRooms/{code}                     { name, created, moveAll:{id,activity}, open(0~3 지도 탭까지, 4 = 3D 여행까지) }
      ocRooms/{code}/notebooks/{student} { nickname, revision, payload(JSON 문자열), updated, move:{id,activity} }
      ocRooms/{code}/posts/{student}     { nickname, first(0|1|null), picture, speech, updated } — 학생끼리 보는 것(회의 선택·사진 발표)만
 */
@@ -30,6 +30,8 @@ window.ClassStore = (() => {
       watchMove(code, student, cb) { return watch(() => { const r = read().rooms[code]; cb(latest(r?.moveAll, r?.notebooks?.[student]?.move)); }); },
       watchRecords(code, cb) { return watch(() => { const r = read().rooms[code]; cb(Object.entries(r?.notebooks || {}).map(([id, d]) => row(id, d, r)).sort((a, b) => a.nickname.localeCompare(b.nickname, 'ko'))); }); },
       async savePost(code, student, data) { const db = read(), r = db.rooms[code]; if (!r) return; (r.posts ||= {})[student] = data; write(db); },
+      async setOpen(code, n) { const db = read(); db.rooms[code].open = n; write(db); },
+      watchRoom(code, cb) { return watch(() => cb(read().rooms[code] || {})); },
       watchPosts(code, cb) { return watch(() => cb(Object.entries(read().rooms[code]?.posts || {}).map(([id, d]) => ({ student: id, ...d })))); }
     };
   }
@@ -66,6 +68,8 @@ window.ClassStore = (() => {
         return () => { a(); b(); };
       },
       async savePost(code, student, data) { await m.setDoc(m.doc(db, 'ocRooms', code, 'posts', student), data); },
+      async setOpen(code, n) { await m.setDoc(roomRef(code), { open: n }, { merge: true }); },
+      watchRoom(code, cb) { return m.onSnapshot(roomRef(code), snap => { ok(); cb(snap.data() || {}); }, bad); },
       watchPosts(code, cb) { return m.onSnapshot(m.collection(db, 'ocRooms', code, 'posts'), q => cb(q.docs.map(d => ({ student: d.id, ...d.data() }))), bad); }
     };
   }

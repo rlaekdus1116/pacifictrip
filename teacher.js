@@ -54,6 +54,16 @@ async function sendMove(all){
 }
 el('moveAll').onclick=()=>sendMove(true);el('moveOne').onclick=()=>sendMove(false);
 
+/* ── 단계 열기 ── */
+const stageNames=['국가·도시','자연환경','기후','자원','3D 여행'];
+let openStage=0,stopRoom=null;
+function stageBar(){
+ const bar=el('stageBar');bar.replaceChildren();
+ stageNames.forEach((name,i)=>{const b=make('button',null,i<=openStage?'open':'ghost');b.append(make('b',String(i+1)),make('span',name));b.setAttribute('aria-pressed',i===openStage);
+  b.onclick=async()=>{const code=room;try{await store.setOpen(code,i)}catch(e){console.warn(e);el('stageStatus').textContent='단계를 바꾸지 못했어요. 연결을 확인해 주세요.'}};bar.append(b)});
+ el('stageStatus').textContent=openStage>=4?'지도 탐험 전체와 3D 여행이 열려 있어요. 학생은 각자 속도로 여행해요.':'지금은 지도 탐험 「'+stageNames.slice(0,openStage+1).join(' · ')+'」까지 열려 있어요. 3D 여행은 잠겨 있어요.';
+}
+
 /* ── 요약 타일 ── */
 function tiles(){
  el('tJoined').textContent=latest.length;el('tOnline').textContent=latest.filter(online).length;el('tPosted').textContent=latest.filter(post).length;
@@ -183,6 +193,7 @@ function choose(){
  room=el('rooms').value;el('roomView').hidden=!room;if(!room){if(stopWatch)stopWatch();stopWatch=null;return}
  el('moveStatus').textContent='';selected='';last='';latest=[];render();el('classTitle').textContent=el('rooms').selectedOptions[0].textContent;
  const href=studentLink();el('studentURL').href=href;el('studentURL').textContent=href;watch();
+ if(stopRoom)stopRoom();const code=room;openStage=0;stageBar();stopRoom=store.watchRoom(code,d=>{if(code!==room)return;openStage=Math.max(0,Math.min(4,Number(d.open)||0));stageBar()});
 }
 async function init(target){
  try{const items=await store.listRooms();el('rooms').replaceChildren();for(const r of items){const opt=make('option',r.name);opt.value=r.code;el('rooms').append(opt)}if(target)el('rooms').value=target;el('notice').textContent=items.length?'':'먼저 수업할 반을 만들어 주세요.';choose()}

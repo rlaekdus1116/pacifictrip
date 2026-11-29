@@ -63,3 +63,11 @@ dialog>button:first-child{float:right}
 .empty{color:#6c8284;margin:6px 0}
 @media(max-width:800px){main{padding:12px}.tiles{grid-template-columns:repeat(3,1fr)}.voteTile{grid-column:1/-1}.rosterLayout{grid-template-columns:1fr}.rosterLayout>section{max-height:240px;overflow:auto}.lane{grid-template-columns:40px 1fr}.lane>b{width:36px;height:36px;font-size:18px}.lane .chips{grid-column:1/-1}.tiles b{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.stages h2 small{font-weight:500;font-size:13px;color:#5d7577;margin-left:6px}
+#stageBar{display:flex;gap:8px;flex-wrap:wrap}
+#stageBar button{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:26px}
+#stageBar b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ffffff33;font-size:16px}
+#stageBar .ghost b{background:#cfdcd7}
+#stageBar [aria-pressed=true]{box-shadow:0 0 0 3px #ffc95c}
+#stageStatus{margin:8px 0 0;color:#445f63}

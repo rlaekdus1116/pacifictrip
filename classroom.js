@@ -40,7 +40,7 @@
     tripState.field ||= {};const drafts=tripState.field.classDrafts ||= {};
     drafts[currentScene().heading]=active.value.slice(0,850);
    }
-   rejoining=false;await window.openClassActivity(cmd.activity);
+   rejoining=false;if(cmd.activity!=='atlas'&&!member.unlocked){member.unlocked=true;remember();applyLocks()}await window.openClassActivity(cmd.activity);
    member.applied=cmd.id;member.resume=cmd.activity;member.assignedHeading=currentScene().heading;remember();saveTrip();toast('선생님이 활동을 이동했어.');
   }finally{applying=false}
  }
@@ -51,6 +51,25 @@
  async function resumeIfNeeded(){
   if(!rejoining||!joined||!ready||pending)return;
   rejoining=false;if(member.resume)await window.openClassActivity(member.resume);
+ }
+
+ /* 단계별 열기 — 선생님이 지도 탭(0~3)과 3D 여행(4)을 차례로 연다 */
+ const stageNames=['국가·도시','자연환경','기후','자원','3D 여행'];
+ let openStage=null;
+ const tripOpen=()=>openStage>=4||member.unlocked;
+ function applyLocks(){
+  if(openStage===null)return;
+  const lock=(b,on,why)=>{if(!b)return;b.disabled=on;b.classList.toggle('stageLocked',on);if(on)b.title=why;else b.removeAttribute('title')};
+  ['[data-tab]','.destinations [data-open-tab]'].forEach(sel=>document.querySelectorAll(sel).forEach((b,i)=>lock(b,i>openStage,'선생님이 열어 주면 볼 수 있어')));
+  ['coverPlay','travelBtn','startTrip','polarOpen'].forEach(id=>lock(document.getElementById(id),!tripOpen(),'선생님이 열어 주면 시작해'));
+  const note=document.querySelector('#coverPlay small');if(note)note.textContent=tripOpen()?'열렸어':'선생님이 열어 주면 시작';
+ }
+ function onRoom(data){
+  const next=Math.max(0,Math.min(4,Number(data.open)||0)),before=openStage;openStage=next;applyLocks();
+  if(before===null||next<=before)return;
+  if(next>=4){toast('3D 여행이 열렸어. 준비되면 시작해.');return}
+  toast('선생님이 「'+stageNames[next]+'」을 열었어.');
+  if(document.getElementById('game').hidden&&!document.querySelector('#dialog[open]')){setMode('atlas');document.querySelector('[data-tab="'+['places','nature','climate','resources'][next]+'"]').click()}
  }
 
  /* 수첩 저장 */
@@ -117,7 +136,7 @@
    title.textContent=info.name;
    function start(){
     joined=true;cover.hidden=true;document.body.classList.remove('entering');
-    store.watchMove(room,member.sid,onMove);schedule();sharePost();tick();
+    store.watchMove(room,member.sid,onMove);store.watchRoom(room,onRoom);schedule();sharePost();tick();
     if(store.mode==='local')message(member.name+' · 체험 모드');
    }
    if(member.sid){start();return}

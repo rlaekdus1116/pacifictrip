@@ -47,3 +47,9 @@ dialog:has(.polarCoast){width:min(900px,96vw);background:#f9fbfa}.polarCoast .po
 /* 사진 크게 보기: 사진 전체가 잘리지 않고 보이게 */
 .galleryStage{position:relative}
 .galleryStage .photoLarge{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain}
+
+/* ── 단계별 열기: 아직 안 열린 곳 ── */
+.stageLocked{opacity:.45;cursor:not-allowed!important;filter:grayscale(.6)}
+.destinations .stageLocked span::after,#atlas .tabs .stageLocked::before{content:" 🔒"}
+#atlas .tabs .stageLocked::before{content:"🔒 "}
+#backMap.moreAtlas{background:#ffc95c;color:#123b40;font-weight:800}
