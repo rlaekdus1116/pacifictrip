@@ -61,6 +61,7 @@ function stageBar(){
  const bar=el('stageBar');bar.replaceChildren();
  stageNames.forEach((name,i)=>{const b=make('button',null,i<=openStage?'open':'ghost');b.append(make('b',String(i+1)),make('span',name));b.setAttribute('aria-pressed',i===openStage);
   b.onclick=async()=>{const code=room;try{await store.setOpen(code,i)}catch(e){console.warn(e);el('stageStatus').textContent='단계를 바꾸지 못했어요. 연결을 확인해 주세요.'}};bar.append(b)});
+ const lead=new URL('./',location.href);lead.searchParams.set('room',room);lead.searchParams.set('lead','1');el('leadLink').href=lead.href;
  el('stageStatus').textContent=openStage>=4?'지도 탐험 전체와 3D 여행이 열려 있어요. 학생은 각자 속도로 여행해요.':'지금은 지도 탐험 「'+stageNames.slice(0,openStage+1).join(' · ')+'」까지 열려 있어요. 3D 여행은 잠겨 있어요.';
 }
 
@@ -193,7 +194,7 @@ function choose(){
  room=el('rooms').value;el('roomView').hidden=!room;if(!room){if(stopWatch)stopWatch();stopWatch=null;return}
  el('moveStatus').textContent='';selected='';last='';latest=[];render();el('classTitle').textContent=el('rooms').selectedOptions[0].textContent;
  const href=studentLink();el('studentURL').href=href;el('studentURL').textContent=href;watch();
- if(stopRoom)stopRoom();const code=room;openStage=0;stageBar();stopRoom=store.watchRoom(code,d=>{if(code!==room)return;openStage=Math.max(0,Math.min(4,Number(d.open)||0));stageBar()});
+ if(stopRoom)stopRoom();const code=room;openStage=0;stageBar();stopRoom=store.watchRoom(code,d=>{if(code!==room)return;openStage=Math.max(0,Math.min(4,Number(d.open)||0));stageBar();el('leadState').textContent=d.lead?.on?'같이 보기 켜짐 · 학생 화면이 선생님 화면을 따라가는 중':''});
 }
 async function init(target){
  try{const items=await store.listRooms();el('rooms').replaceChildren();for(const r of items){const opt=make('option',r.name);opt.value=r.code;el('rooms').append(opt)}if(target)el('rooms').value=target;el('notice').textContent=items.length?'':'먼저 수업할 반을 만들어 주세요.';choose()}
@@ -217,5 +218,5 @@ async function open(){
  init();
 }
 const code=String((window.OC_CONFIG||{}).teacherCode||'');
-if(!code||sessionStorage.getItem('oc-teacher')===code)open();
-el('gateForm').onsubmit=e=>{e.preventDefault();if(el('gateCode').value===code){sessionStorage.setItem('oc-teacher',code);open()}else el('gateMsg').textContent='암호가 달라요.'};
+if(!code||sessionStorage.getItem('oc-teacher')===code){localStorage.setItem('oc-teacher-ok',code);open()}
+el('gateForm').onsubmit=e=>{e.preventDefault();if(el('gateCode').value===code){sessionStorage.setItem('oc-teacher',code);localStorage.setItem('oc-teacher-ok',code);open()}else el('gateMsg').textContent='암호가 달라요.'};

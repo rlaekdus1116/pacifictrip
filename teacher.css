@@ -71,3 +71,7 @@ dialog>button:first-child{float:right}
 #stageBar .ghost b{background:#cfdcd7}
 #stageBar [aria-pressed=true]{box-shadow:0 0 0 3px #ffc95c}
 #stageStatus{margin:8px 0 0;color:#445f63}
+
+.leadRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 12px}
+.leadBtn{display:inline-block;background:#ffc95c;color:#123b40;font-weight:800;padding:12px 20px;border-radius:12px;text-decoration:none}
+#leadState{color:#0f5a52;font-weight:650}

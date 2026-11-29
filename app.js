@@ -56,7 +56,8 @@ function select(item,fly=true){
  c.innerHTML=`<button class="cardClose" aria-label="닫기">×</button><div class="atlasTitle"><small>${item[3]}</small><h2>${topic}</h2></div>${photoCard(item[0])}<p>${item[4]}</p>${mineral?`<div class="oreSummary"><small>오스트레일리아 · 2024년 말</small><h3>확인된 자원량</h3><strong>${item[7]}</strong><b>세계 ${mineral.rank}위</b></div><dl class="oreRows"><div><dt>채굴 계획에 포함된 매장량</dt><dd>${mineral.reserve}</dd></div><div><dt>2024년 수출액</dt><dd>${mineral.value} 호주 달러</dd></div></dl>`:tab==='resources'?'<div class="energyPair"><div><b>북섬 · 지열</b><p>땅속 열로 생긴 증기가 발전기를 돌려.</p></div><div><b>남섬 · 수력</b><p>높은 곳에서 떨어지는 물이 발전기를 돌려.</p></div></div>':`<p class="placeFact">${item[5]}</p>`}
  ${tab==='nature'?'<button class="detailBtn" id="seeSatellite">위성사진 확대</button>':''}`;
  c.querySelectorAll('[data-photo-index]').forEach(b=>b.onclick=()=>showPhoto(item[0],Number(b.dataset.photoIndex)));
- c.querySelector('.cardClose').onclick=()=>c.hidden=true;
+ c.querySelector('.cardClose').onclick=()=>{c.hidden=true;emitView()};
+ emitView();
  if($('#seeSatellite'))$('#seeSatellite').onclick=()=>{if(!sat)toggleBase();map.setZoom(Math.max(map.getZoom(),8))};
 }
 function toggleBase(){sat=!sat;failures=0;if(sat)imagery.addTo(map);else map.removeLayer(imagery);$('#baseBtn').textContent=sat?'기본지도':'위성지도';$('#map').classList.toggle('satellite',sat);land?.setStyle({fillOpacity:sat?0:.95,color:sat?'#ffffff55':'#779d85'});}
@@ -66,8 +67,8 @@ if(tab==='climate'){if(sat)toggleBase();if(geo)drawClimate();$('#mapLegend').inn
 
 
 }
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;home();render()});$('#baseBtn').onclick=toggleBase;$('#resetMap').onclick=()=>{home();$('#infoCard').hidden=true};
-fetch('world.json').then(r=>r.json()).then(j=>{geo=j;land=L.geoJSON(j,{style:{color:'#779d85',weight:1.4,fillColor:'#dce6cd',fillOpacity:.95},onEachFeature:(f,l)=>l.on('click',()=>{let item=data.places.find(i=>({'Australia':'오스트레일리아','New Zealand':'뉴질랜드','Tuvalu':'투발루'}[f.properties.name])===i[0]);if(item)select(item);else{const names={'Papua New Guinea':'파푸아뉴기니','Fiji':'피지','Solomon Islands':'솔로몬 제도','Vanuatu':'바누아투','Tonga':'통가','Samoa':'사모아','Kiribati':'키리바시','Nauru':'나우루','Palau':'팔라우','Marshall Islands':'마셜 제도'};toast(names[f.properties.name]||f.properties.name)}})}).addTo(map);land.bringToBack();render();home()}).catch(()=>toast('지도를 불러오지 못했어. 새로고침해 줘.'));
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;home();render();emitView()});$('#baseBtn').onclick=toggleBase;$('#resetMap').onclick=()=>{home();$('#infoCard').hidden=true;emitView()};
+fetch('world.json').then(r=>r.json()).then(j=>{geo=j;land=L.geoJSON(j,{style:{color:'#779d85',weight:1.4,fillColor:'#dce6cd',fillOpacity:.95},onEachFeature:(f,l)=>l.on('click',()=>{let item=data.places.find(i=>({'Australia':'오스트레일리아','New Zealand':'뉴질랜드','Tuvalu':'투발루'}[f.properties.name])===i[0]);if(item)select(item);else{const names={'Papua New Guinea':'파푸아뉴기니','Fiji':'피지','Solomon Islands':'솔로몬 제도','Vanuatu':'바누아투','Tonga':'통가','Samoa':'사모아','Kiribati':'키리바시','Nauru':'나우루','Palau':'팔라우','Marshall Islands':'마셜 제도'};toast(names[f.properties.name]||f.properties.name)}})}).addTo(map);land.bringToBack();L.polyline([[-2.6,141],[-9.1,141]],{color:'#779d85',weight:1.6,dashArray:'5 5',interactive:false}).addTo(map);L.marker([-5.2,140.6],{interactive:false,keyboard:false,icon:L.divIcon({className:'borderNote',html:'서쪽은 인도네시아(아시아)',iconSize:[170,18],iconAnchor:[172,9]})}).addTo(map);render();home()}).catch(()=>toast('지도를 불러오지 못했어. 새로고침해 줘.'));
 window.setMode=mode=>{$('#welcome').hidden=true;const game=mode==='game';$('#atlas').hidden=game;$('#game').hidden=!game;$('#atlasBtn').classList.toggle('selected',!game);$('#travelBtn').classList.toggle('selected',game);if(game){if(window.startGame)window.startGame();else{$('#gameLoading').innerHTML='3D 화면을 불러오지 못했어. 새로고침해 줘.'}}else{window.pauseGame?.();setTimeout(()=>{map.invalidateSize();if(!atlasOpened){atlasOpened=true;if(!selectedItem)map.fitBounds([[-48,110],[-7,181]],{padding:[20,20],animate:false})}},30)}};$('#atlasBtn').onclick=()=>setMode('atlas');$('#travelBtn').onclick=$('#startTrip').onclick=()=>setMode('game');$('#backMap').onclick=()=>setMode('atlas');
 let photos={},gallery=null;const escapeHTML=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 fetch('photos.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(j=>{photos=j;if($('#infoCard').hidden)render();if(selectedItem&&!$('#infoCard').hidden)select(selectedItem,false)}).catch(()=>toast('사진을 불러오지 못했어. 지도를 살펴본 뒤 다시 열어 줘.'));
@@ -108,3 +109,15 @@ function atlasSeen(){
  const n=all.filter(x=>seen.has(x)).length,box=document.getElementById('atlasCount');
  if(box){box.querySelector('b').textContent=n+' / '+all.length+'곳';box.querySelector('i').style.width=(n/all.length*100)+'%';box.classList.toggle('full',n===all.length)}
 }
+
+/* 같이 보기 — 지금 보는 탭·장소를 알리고(emitView), 선생님 화면을 따라간다(atlasShow) */
+let applyingView=false;
+function emitView(){if(!applyingView)window.dispatchEvent(new CustomEvent('atlas-view',{detail:{tab,place:$('#infoCard').hidden?'':selectedItem?.[0]||''}}))}
+window.atlasShow=(t,name)=>{
+ if(!data[t])return;applyingView=true;
+ try{
+  if(t!==tab){tab=t;render()}
+  const item=name&&data[tab].find(i=>i[0]===name);
+  if(item)select(item);else{$('#infoCard').hidden=true;home()}
+ }finally{applyingView=false}
+};

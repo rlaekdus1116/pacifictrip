@@ -1,6 +1,20 @@
 (() => {
  const room=new URLSearchParams(location.search).get('room');
  if(!room)return;
+ /* 선생님 진행 화면(칠판용): ?room=코드&lead=1 — 명단에 안 올라가고, 누르는 대로 학생 화면이 따라온다 */
+ const tabKeys=['places','nature','climate','resources'];
+ if(new URLSearchParams(location.search).get('lead')==='1'&&localStorage.getItem('oc-teacher-ok')===String(window.OC_CONFIG?.teacherCode||'')){
+  const bar=document.createElement('div');bar.id='leadBar';
+  bar.innerHTML='<b>선생님 진행 화면</b><span></span><button type="button"></button>';document.body.append(bar);
+  const label=bar.querySelector('span'),btn=bar.querySelector('button');
+  let on=true,st=null,open=0,view={tab:'places',place:''};
+  const paint=()=>{bar.classList.toggle('off',!on);label.textContent=on?'지도에서 누르는 대로 학생 화면이 따라와요':'같이 보기를 멈췄어요 · 학생은 각자 살펴봐요';btn.textContent=on?'같이 보기 멈추기':'같이 보기 다시 켜기'};
+  const send=()=>{if(!st)return;const i=tabKeys.indexOf(view.tab),raise=on&&i>open?i:null;if(raise!==null)open=raise;st.setLead(room,{on,tab:view.tab,place:view.place,id:Date.now()},raise).catch(e=>{console.warn(e);toast('학생 화면에 보내지 못했어. 연결을 확인해 줘.')})};
+  window.addEventListener('atlas-view',e=>{view=e.detail;if(on)send()});
+  btn.onclick=()=>{on=!on;paint();send()};paint();
+  ClassStore.open().then(async s=>{st=s;const info=await s.getRoom(room);if(!info){label.textContent='반 링크를 다시 확인해 주세요';return}bar.querySelector('b').textContent=info.name+' · 선생님 진행 화면';s.watchRoom(room,d=>{open=Math.max(open,Number(d.open)||0)})});
+  return;
+ }
  const key='pacific-class-'+room, status=document.getElementById('classStatus');
  // 체험 모드는 탭마다 다른 학생(sessionStorage), Firebase 모드는 기기마다 한 학생(localStorage)
  const box=window.OC_CONFIG?.firebase?.apiKey?localStorage:sessionStorage;
@@ -64,9 +78,19 @@
   ['coverPlay','travelBtn','startTrip','polarOpen'].forEach(id=>lock(document.getElementById(id),!tripOpen(),'선생님이 열어 주면 시작해'));
   const note=document.querySelector('#coverPlay small');if(note)note.textContent=tripOpen()?'열렸어':'선생님이 열어 주면 시작';
  }
+ let lastLead=0;
+ function follow(lead){
+  const inGame=!document.getElementById('game').hidden,on=!!lead?.on&&!inGame;
+  document.body.classList.toggle('following',on);
+  if(!on||lead.id===lastLead)return;lastLead=lead.id;
+  const dialog=document.querySelector('#dialog[open]');if(dialog)dialog.close();
+  if(document.getElementById('atlas').hidden)setMode('atlas');
+  window.atlasShow(lead.tab,lead.place);
+ }
  function onRoom(data){
   const next=Math.max(0,Math.min(4,Number(data.open)||0)),before=openStage;openStage=next;applyLocks();
-  if(before===null||next<=before)return;
+  follow(data.lead);
+  if(before===null||next<=before||data.lead?.on&&next<4)return;
   if(next>=4){toast('3D 여행이 열렸어. 준비되면 시작해.');return}
   toast('선생님이 「'+stageNames[next]+'」을 열었어.');
   if(document.getElementById('game').hidden&&!document.querySelector('#dialog[open]')){setMode('atlas');document.querySelector('[data-tab="'+['places','nature','climate','resources'][next]+'"]').click()}
