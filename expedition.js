@@ -5,7 +5,7 @@ document.querySelectorAll('[data-open-tab]').forEach(button => {
   };
 });
 const coverPlay = document.getElementById('coverPlay');
-if(tripState.stage > 0) coverPlay.textContent = '여행 이어가기';
+if(tripState.stage > 0) coverPlay.querySelector('span').textContent = '3D 여행 이어가기';
 coverPlay.onclick = () => setMode('game');
 document.getElementById('atlasBtn').classList.remove('selected');
 

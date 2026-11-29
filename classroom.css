@@ -34,3 +34,12 @@ dialog:has(.polarCoast){width:min(900px,96vw);background:#f9fbfa}.polarCoast .po
 /* ── 우리 반 선택 · 우리 반 발표 ── */
 .classVote{margin-top:14px;padding:12px 14px;background:#eef4ee;border-radius:12px;font-size:14px}.classVote strong{display:block;margin-bottom:6px}.voteRow{display:grid;grid-template-columns:7.5em 1fr 3em;align-items:center;gap:8px;margin:5px 0}.voteRow i{display:block;height:14px;min-width:3px;border-radius:7px;background:#1d7a74;transition:width .5s}.voteRow b{text-align:right}
 .classWall{background:#133f46;color:#fff;padding:clamp(18px,3.5vw,40px)}.classWall header{height:auto;position:static;display:block;border:0;background:none;padding:0;color:#fff}.classWall h2{margin:2px 0 14px}.wallGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;max-height:60dvh;overflow:auto}.wallGrid article{background:#fff8e5;color:#153e3c;border-radius:12px;overflow:hidden}.wallGrid article.mine{outline:3px solid #ffc95c}.wallGrid img{display:block;width:100%;height:120px;object-fit:cover}.wallGrid blockquote{margin:10px 12px 4px;font-size:16px;line-height:1.5;overflow-wrap:anywhere}.wallGrid small{display:block;margin:0 12px 10px;color:#4b6a66}.classWall footer{display:flex;gap:8px;margin-top:14px}.classWall footer .primary{background:#deeedb;color:#193d34}
+
+/* ── 첫 화면: 1 지도 탐험 → 2 3D 여행 ── */
+.coverSteps{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.coverCopy .coverSteps button{display:flex;align-items:center;gap:10px}
+.coverCopy .stepFirst{font-size:clamp(18px,1.8vw,22px);padding:12px 26px 12px 12px}
+.coverCopy .stepFirst b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#183239;color:#ffc95c;font-size:22px}
+.coverCopy .stepNext{background:#ffffff26;color:#fff;font-weight:600;font-size:14px;padding:7px 16px 7px 8px;border:1px solid #ffffff55}
+.coverCopy .stepNext b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ffffff33;font-size:13px}
+.coverCopy .stepNext small{opacity:.8;font-weight:400}
