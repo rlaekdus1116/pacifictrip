@@ -98,7 +98,7 @@ function drawClimate(){
  <path d="M${pt(110,-5)} L${pt(153,-5)} L${pt(148,-19)} C${pt(144,-19)} ${pt(142,-16)} ${pt(137,-18)} C${pt(130,-20)} ${pt(129,-16)} ${pt(125,-17)} C${pt(120,-19)} ${pt(118,-21)} ${pt(110,-19)} Z" fill="#79b58b"/>
  <path d="M${pt(153,-20)} C${pt(148,-24)} ${pt(150,-28)} ${pt(147,-31)} C${pt(145,-34)} ${pt(140,-34)} ${pt(137,-34)} C${pt(135,-35)} ${pt(134,-36)} ${pt(131,-36)} L${pt(132,-50)} L${pt(161,-50)} L${pt(161,-20)} Z" fill="#89b8af"/>
  <path d="M${pt(110,-28)} C${pt(116,-29)} ${pt(118,-31)} ${pt(121,-33)} C${pt(124,-34)} ${pt(126,-33)} ${pt(129,-35)} L${pt(130,-45)} L${pt(110,-45)} Z" fill="#89b8af"/></g><path d="${shape(au)}" fill="none" stroke="#f8f4de" stroke-width="1.1"/></svg>`;
- L.imageOverlay('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),[[south,west],[north,east]],{interactive:false,opacity:.95}).addTo(overlays);
+ L.imageOverlay('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),[[south,west],[north,east]],{interactive:false,opacity:.95,zIndex:250}).addTo(overlays);
 }
 
 /* 지도 도장 — 눌러 본 곳에 표시하고 몇 곳 봤는지 센다 */
@@ -121,3 +121,8 @@ window.atlasShow=(t,name)=>{
   if(item)select(item);else{$('#infoCard').hidden=true;home()}
  }finally{applyingView=false}
 };
+
+/* 왼쪽 목록 접기·펴기 */
+(()=>{const b=document.createElement('button');b.id='asideToggle';b.type='button';$('#map').parentElement.append(b);
+ const paint=()=>{const off=$('#atlas').classList.contains('asideOff');b.textContent=off?'›':'‹';b.setAttribute('aria-label',off?'목록 펴기':'목록 접기');b.title=off?'목록 펴기':'목록 접기'};
+ b.onclick=()=>{$('#atlas').classList.toggle('asideOff');paint();setTimeout(()=>map.invalidateSize(),220)};paint()})();

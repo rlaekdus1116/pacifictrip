@@ -12,6 +12,9 @@
   const send=()=>{if(!st)return;const i=tabKeys.indexOf(view.tab),raise=on&&i>open?i:null;if(raise!==null)open=raise;st.setLead(room,{on,tab:view.tab,place:view.place,id:Date.now()},raise).catch(e=>{console.warn(e);toast('학생 화면에 보내지 못했어. 연결을 확인해 줘.')})};
   window.addEventListener('atlas-view',e=>{view=e.detail;if(on)send()});
   btn.onclick=()=>{on=!on;paint();send()};paint();
+  /* 선생님이 3D 여행으로 넘어가면: 학생에게 3D 여행을 열고 같이 보기를 끈다 */
+  const goMode=window.setMode;
+  window.setMode=mode=>{goMode(mode);if(mode!=='game'||!st)return;open=4;if(on){on=false;paint()}st.setLead(room,{on:false,tab:view.tab,place:view.place,id:Date.now()},4).then(()=>toast('학생들에게 3D 여행을 열었어요.')).catch(e=>{console.warn(e);toast('3D 여행을 열지 못했어. 연결을 확인해 줘.')})};
   /* 입장 QR을 항상 띄워 둔다 (나갔던 학생이 다시 들어오게) · 누르면 크게/작게 */
   const qr=document.createElement('button');qr.type='button';qr.id='leadQR';qr.setAttribute('aria-label','학생 입장 QR 크게 보기');document.body.append(qr);
   qr.onclick=()=>qr.classList.toggle('big');
