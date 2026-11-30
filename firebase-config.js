@@ -12,5 +12,5 @@ window.OC_CONFIG = {
     messagingSenderId: "397308728790",
     appId: "1:397308728790:web:d6d10fac3865e547d24077"
   },
-  teacherCode: "6912955d52b4fd17e1fef953665590ebc2cc0da5719d014c1c6648fb1f581cbb" // 교사 암호의 SHA-256 해시 (원문 아님)
+  teacherCode: "2d1f799b851f4be6520ad1e6384ed7d341eaf9a4a5ff0ed8b48b7a28c46208e2" // 교사 암호의 SHA-256 해시 (원문 아님)
 };
