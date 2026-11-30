@@ -139,8 +139,9 @@
  function sharePost(){
   if(!joined||!store)return;
   const c=tripState.field?.council||{},pub=c.published||null;
-  const data={nickname:member.name,first:Number.isInteger(c.first)?c.first:null,picture:pub?.picture||'',speech:(pub?.speech||'').slice(0,500)};
-  const sig=JSON.stringify(data);if(sig===lastPost||(data.first===null&&!data.speech))return;
+  const f=tripState.field||{},done=k=>f[k]?.finished?f[k].choice:'';
+  const data={nickname:member.name,first:Number.isInteger(c.first)?c.first:null,picture:pub?.picture||'',speech:(pub?.speech||'').slice(0,500),stay:done('stay'),nation:done('nation')};
+  const sig=JSON.stringify(data);if(sig===lastPost||(data.first===null&&!data.speech&&!data.stay&&!data.nation))return;
   lastPost=sig;store.savePost(room,member.sid,{...data,updated:Date.now()}).catch(()=>{lastPost=''});
  }
  window.classLive={

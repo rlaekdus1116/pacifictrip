@@ -123,3 +123,25 @@ body.leadGame #leadQR:not(.big) span{display:none}
 @media(prefers-reduced-motion:reduce){.thing{transition:none}}
 .handsOn header{display:block;position:static;height:auto;background:none;border:0;padding:0;box-shadow:none}
 .taro:disabled,.thing:disabled{opacity:1}
+
+/* ── 고르고 이유 쓰기 ── */
+.handStage.decide{height:auto;overflow:visible;background:none;display:grid;gap:10px;user-select:auto}
+.decide .facts{margin:0;padding:12px 14px 12px 32px;background:#eef4f0;border-radius:12px;line-height:1.6}
+.decide h3{margin:8px 0 0;font-size:18px;color:#113743}
+.decide .voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.decide .voices p{margin:0;padding:10px 12px;background:#fff8e5;border-radius:12px;line-height:1.5}.decide .voices b{display:block;color:#8a5a00;font-size:13px}
+.decide .picks{display:flex;flex-wrap:wrap;gap:8px}
+.decide .picks button{padding:12px 18px;border-radius:24px;background:#e2ece8;color:#164a50;font-weight:700;font-size:16px}
+.decide .picks button[aria-pressed=true]{background:#115861;color:#fff;box-shadow:0 0 0 3px #ffc95c}
+.decide textarea{width:100%;min-height:84px}
+.decide .elements{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.decide .elements button{display:grid;gap:2px;padding:12px 8px;border-radius:14px;background:#fff;border:2px solid #c9d8d2;color:#123b40;text-align:center}
+.decide .elements b{font-size:19px}.decide .elements small{color:#5d7577}.decide .elements em{font-style:normal;font-weight:800;margin-top:4px;color:#7b9092}
+.decide .elements button[data-state="1"]{border-color:#1d7a74;background:#e3f3ea}.decide .elements button[data-state="1"] em{color:#0f5a52}
+.decide .elements button[data-state="2"]{border-color:#b3563f;background:#fbe9e3}.decide .elements button[data-state="2"] em{color:#9a3a22}
+
+/* ── 3D 해안 ── */
+.shore3d{position:absolute;inset:0;touch-action:pan-y;cursor:grab}.shore3d canvas{display:block;width:100%;height:100%}
+.shoreTag{position:absolute;left:0;top:0;white-space:nowrap;color:#fff;background:#103f49dd;padding:3px 8px;border-radius:5px;font-size:clamp(11px,1.6vw,14px);pointer-events:none}
+.shoreTip{position:absolute;right:10px;bottom:10px;color:#fff;background:#103f49b3;padding:4px 10px;border-radius:14px;font-size:13px;pointer-events:none}
+.yearStops{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}.yearStops button{background:#e2ece8;color:#164a50;padding:6px 14px;font-size:14px}

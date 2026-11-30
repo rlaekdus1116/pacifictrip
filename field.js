@@ -1,5 +1,5 @@
 import {mountGallery,meeting} from './voices.js';
-import {hasPlay,play} from './hands-on.js';
+import {hasPlay,play,choiceOnly} from './hands-on.js';
 const el = id => document.getElementById(id);
 const MIN_CHARS = 20; // 사진을 보고 쓰는 글의 최소 글자 수
 const safe = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -12,7 +12,7 @@ const data = {
  garden:['할머니와 가꾼 밭','마누가 잎을 살짝 들어 올려. 할머니와 함께 심은 토란인데, 밭 한쪽의 잎이 축 처져 있어.','field/garden.webp','시든 토란 잎을 살펴보는 주민','토란 잎의 모양과 밭의 모습을 살펴봐.'],
  council:['마을 사람들이 모인 저녁','모임에서 한 주민이 입을 열어. “물이 들어온 날, 우리 집을 찾아와 준 사람이 있었어요.” 옆에 앉은 마누가 고개를 들어.','field/council.webp','함께 둘러앉아 서로의 이야기를 듣는 마을 사람들','네가 그 자리에 앉아 있다면 어떤 마음을 나누고 싶어?']
 };
-const chapters={1:['shore'],2:['turtle','reef'],4:['home'],5:['water'],6:['garden','council']};
+const chapters={1:['shore'],2:['turtle','reef'],4:['home'],5:['water'],6:['garden','stay','nation','council']};
 function openField(html){openModal(html);el('dialog').classList.add('fieldDialog')}
 export function investigate(stage,done,walkBetween=false,startId){
  const ids=chapters[stage];if(!ids)return false;
@@ -20,7 +20,10 @@ export function investigate(stage,done,walkBetween=false,startId){
  let index=startId?ids.indexOf(startId):ids.findIndex(id=>!journal[id]?.finished);
  if(index<0)index=ids.length-1;
  function render(){
-  const id=ids[index],[title,story,img,caption,prompt]=data[id];
+  const id=ids[index];
+  /* 고르고 이유를 쓰는 활동(떠날까 남을까 · 땅이 잠겨도 나라일까) */
+  if(choiceOnly(id)){play(id,openField,()=>{index++;render()});return}
+  const [title,story,img,caption,prompt]=data[id];
   if(id==='council'){meeting(openField,done);return}
   const draft=journal[id] ||= {answer:''};
   /* 사진을 보기 전에 먼저 직접 해 본다 (한 번만) */

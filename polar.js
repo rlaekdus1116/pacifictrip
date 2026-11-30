@@ -1,3 +1,4 @@
+import {mountShore,describe} from './shore3d.js';
 const polarScenes = [
   {
     id: 'meltwater', place: '그린란드', title: '얼음 위에 강이 생겼어',
@@ -8,8 +9,8 @@ const polarScenes = [
   },
   {
     id: 'shore-rise', place: '투발루', title: '바다가 말뚝의 흰 자국까지 올라와',
-    kind: '관측값으로 재현한 해안', focus: '말뚝의 흰 자국을 봐. 처음에는 물 밖에 있었지? 마지막에는 어디에 있어?',
-    explanation: '투발루 푸나푸티 주변의 해수면은 1993년부터 2024년까지 약 14cm 높아졌어. 육지의 얼음이 녹고, 따뜻해진 바닷물이 부풀면서 해수면이 올라가.',
+    kind: '관측값과 예측으로 만든 3D 해안', focus: '연도를 움직여 봐. 물가가 집 쪽으로 얼마나 다가와? 말뚝의 흰 띠와 서 있는 아이도 같이 봐.',
+    explanation: '투발루 푸나푸티 주변의 해수면은 1993년부터 2024년까지 약 14cm 높아졌어. 육지의 얼음이 녹고, 따뜻해진 바닷물이 부풀면서 해수면이 올라가. NASA는 2050년까지 2005년보다 20~30cm, 2100년까지 50~100cm 더 높아질 것으로 예측했어. 땅이 낮고 평평해서, 물이 몇 cm만 올라도 물가는 몇 m씩 안쪽으로 들어와. 2024년 이후 장면은 이 예측 범위 안에서 그린 거야.',
     source: 'https://sealevel.nasa.gov/internal_resources/519/Funafuti_Tuvalu_combined.pdf', credit: 'NASA 해수면 변화 연구팀 · 푸나푸티 관측 자료',
     record: '투발루 해수면'
   },
@@ -52,11 +53,12 @@ export function openPolar(initial = 'meltwater') {
   const input = find('textarea'), moment = find('output');
   const tabs = [...root.querySelectorAll('.poleNav button')];
   const drafts = new Map();
-  let active = -1, fallback = false, after = false;
+  let active = -1, fallback = false, after = false, shore = null;
   const noteTitle = i => '극지방 관찰 · ' + polarScenes[i].record;
   const stamp = t => '0:' + String(Math.floor(t)).padStart(2, '0');
 
   function update() {
+    if (shore) { time.value = Math.round(1000 * (shore.year - 1993) / 107); play.textContent = shore.playing ? '멈추기' : shore.year >= 2099.5 ? '1993년부터 다시' : '시간 흐르게 하기'; moment.textContent = describe(shore.year); return; }
     const duration = Number.isFinite(film.duration) ? film.duration : 0;
     const elapsed = fallback ? (after ? 12 : 0) : film.currentTime;
     if (!fallback && duration) time.value = Math.round(1000 * elapsed / duration);
@@ -90,6 +92,7 @@ export function openPolar(initial = 'meltwater') {
   function select(index, autoplay = false) {
     if (active >= 0) drafts.set(active, input.value);
     film.pause();
+    if (shore) { shore.dispose(); shore = null; }
     active = index;
     fallback = after = false;
     const scene = polarScenes[index];
@@ -100,6 +103,10 @@ export function openPolar(initial = 'meltwater') {
     film.src = 'field/' + scene.id + '.mp4';
     film.setAttribute('aria-label', scene.place + ' · ' + scene.title);
     find('#shoreScale').hidden = scene.id !== 'shore-rise';
+    if (scene.id === 'shore-rise') {
+      try { shore = mountShore(find('figure'), update); } catch (error) { console.warn(error); shore = null; }
+      if (shore) { find('#shoreScale').hidden = true; film.removeAttribute('src'); film.hidden = true; time.setAttribute('aria-label', '연도'); }
+    } else time.setAttribute('aria-label', '영상 위치');
     find('h2').textContent = scene.title;
     find('.poleTitle small').textContent = scene.kind;
     find('#polarFocus').textContent = scene.focus;
@@ -110,6 +117,7 @@ export function openPolar(initial = 'meltwater') {
     input.value = drafts.get(index) ?? tripState.notes.find(note => note.title === noteTitle(index))?.text ?? '';
     time.disabled = false;
     time.value = 0;
+    if (shore) { update(); if (autoplay) shore.toggle(); return; }
     film.load();
     update();
     if (autoplay) startFilm();
@@ -122,6 +130,7 @@ export function openPolar(initial = 'meltwater') {
   };
   film.onerror = () => { fallback = true; after = false; showStill(); };
   play.onclick = () => {
+    if (shore) { shore.toggle(); return; }
     if (fallback) { after = !after; showStill(); return; }
     if (!film.paused) { film.pause(); return; }
     if (film.ended) film.currentTime = 0;
@@ -129,6 +138,7 @@ export function openPolar(initial = 'meltwater') {
   };
   time.oninput = () => {
     const fraction = Number(time.value) / 1000;
+    if (shore) { shore.set(1993 + fraction * 107); return; }
     film.pause();
     if (Number.isFinite(film.duration)) film.currentTime = fraction * film.duration;
   };
@@ -148,6 +158,6 @@ export function openPolar(initial = 'meltwater') {
     dialog.close();
     toast('수첩에 담았어.');
   };
-  dialog.addEventListener('close', () => film.pause(), {once: true});
+  dialog.addEventListener('close', () => { film.pause(); if (shore) { shore.dispose(); shore = null; } }, {once: true});
   select(Math.max(0, polarScenes.findIndex(scene => scene.id === initial)), !matchMedia('(prefers-reduced-motion: reduce)').matches);
 }

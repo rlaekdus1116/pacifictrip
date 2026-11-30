@@ -142,7 +142,7 @@ window.openClassActivity=async activity=>{
  if(activity==='atlas'){setMode('atlas');return}
  if(activity==='polar'){const {openPolar}=await import('./polar.js');openPolar();return}
  if(activity==='book'){showRecords();return}
- const stage={intro:0,shore:1,turtle:2,reef:2,sail:3,walk:4,tide:4,home:4,water:5,garden:6,council:6,forum:6,brain:7}[activity];
+ const stage={intro:0,shore:1,turtle:2,reef:2,sail:3,walk:4,tide:4,home:4,water:5,garden:6,stay:6,nation:6,council:6,forum:6,brain:7}[activity];
  if(stage===undefined)return;
  streetReplay=null;tripState.stage=stage;tripState.field ||= {};saveTrip();setMode('game');
  if(started)syncStage(true);

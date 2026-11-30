@@ -6,8 +6,8 @@ let latest=[],cards=[],cardIndex=0,sending=false;
 
 const stages=['안내원 만나기','해변','거북과 산호','배 타기','마누의 집','빗물통','토란밭과 마을 회의','세계 발표와 대화'];
 const stageHints=['대보초 안내소','해변 쓰레기','바다거북 · 산호','배 조종','잠긴 골목 · 마누네 집','빗물을 기다리는 가족','토란밭 · 차량 회의 · 사진 발표','질문 친구와 대화'];
-const sceneNames={shore:'해변',turtle:'바다거북',reef:'산호',home:'마누의 집',water:'빗물',village:'잠긴 골목과 언덕길',garden:'토란밭',council:'마을 회의'};
-const activities={atlas:'지도 탐험',intro:'대보초 안내소',shore:'해변 쓰레기',turtle:'바다거북',reef:'산호',sail:'배 조종',walk:'잠긴 골목길',tide:'같은 만조 비교',home:'마누의 집',water:'빗물을 기다리는 가족',garden:'토란밭',council:'마을 차량 회의',forum:'세계 사진 발표',brain:'질문 친구',polar:'극지방과 해수면',book:'여행 수첩'};
+const sceneNames={shore:'해변',turtle:'바다거북',reef:'산호',home:'마누의 집',water:'빗물',village:'잠긴 골목과 언덕길',garden:'토란밭',stay:'떠날까 남을까',nation:'땅이 잠겨도 나라일까',council:'마을 회의'};
+const activities={atlas:'지도 탐험',intro:'대보초 안내소',shore:'해변 쓰레기',turtle:'바다거북',reef:'산호',sail:'배 조종',walk:'잠긴 골목길',tide:'같은 만조 비교',home:'마누의 집',water:'빗물을 기다리는 가족',garden:'토란밭',stay:'떠날까 남을까',nation:'땅이 잠겨도 나라일까',council:'마을 차량 회의',forum:'세계 사진 발표',brain:'질문 친구',polar:'극지방과 해수면',book:'여행 수첩'};
 const tasks=['식수 배달','젖은 짐 옮기기'];
 const ONLINE=100000;
 const online=r=>Date.now()-r.updated<ONLINE;
@@ -18,6 +18,7 @@ const stageOf=r=>Number.isInteger(r.payload.stage)?Math.max(0,Math.min(7,r.paylo
 
 /* 질문별 모아보기 — 각 질문에서 학생 답을 꺼내는 방법 */
 const fieldQ=(key,label)=>({label,get:r=>{const v=r.payload.field?.[key];return v?.answer?.trim()?{text:v.answer.trim(),draft:!v.finished}:null}});
+const choiceQ=(key,label)=>({label,get:r=>{const v=r.payload.field?.[key];return v?.choice?{text:'['+v.choice+']\n'+(v.answer||'').trim(),draft:!v.finished}:null}});
 const questions={
  shore:fieldQ('shore','해변에 남은 것 — 사진을 보고 든 생각'),
  turtle:fieldQ('turtle','거북 바로 앞의 비닐 — 사진을 보고 든 생각'),
@@ -25,6 +26,8 @@ const questions={
  home:fieldQ('home','마누의 집에 물이 들어왔다 — 사진을 보고 든 생각'),
  water:fieldQ('water','비를 기다리는 오후 — 사진을 보고 든 생각'),
  garden:fieldQ('garden','할머니와 가꾼 밭 — 사진을 보고 든 생각'),
+ stay:choiceQ('stay','떠날까, 남을까 — 호주 이주 추첨'),
+ nation:choiceQ('nation','땅이 잠겨도 나라일까'),
  council:{label:'마을 차량 회의 — 무엇을 먼저 옮길까',get:r=>{const c=council(r),t=c.order?.join(' → ')||(Number.isInteger(c.first)?tasks[c.first]+' 먼저':'');return t?{text:t}:null}},
  forum:{label:'세계 사진 발표 — 사진 한 장과 한 문장',get:r=>{const p=post(r);return p?{text:p.speech,img:pictures[p.picture]}:council(r).speech?.trim()?{text:council(r).speech.trim(),draft:true}:null}},
  tuvalu:{label:'질문 친구 — 투발루에 사는 마누라면',get:r=>{const t=(r.payload.brain?.turns?.[0]||[]).map(x=>x.a).filter(Boolean);return t.length?{text:t.join('\n')}:null}},
