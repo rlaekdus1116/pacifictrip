@@ -224,4 +224,5 @@ async function open(){
 }
 const code=String((window.OC_CONFIG||{}).teacherCode||'');
 if(!code||sessionStorage.getItem('oc-teacher')===code){localStorage.setItem('oc-teacher-ok',code);open()}
-el('gateForm').onsubmit=e=>{e.preventDefault();if(el('gateCode').value===code){sessionStorage.setItem('oc-teacher',code);localStorage.setItem('oc-teacher-ok',code);open()}else el('gateMsg').textContent='암호가 달라요.'};
+async function sha256(v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(v).trim()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+el('gateForm').onsubmit=async e=>{e.preventDefault();if(await sha256(el('gateCode').value)===code){sessionStorage.setItem('oc-teacher',code);localStorage.setItem('oc-teacher-ok',code);open()}else el('gateMsg').textContent='암호가 달라요.'};
