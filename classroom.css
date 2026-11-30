@@ -79,3 +79,8 @@ body.following #atlas aside::before{content:"선생님과 같이 보는 중";dis
 #atlas.asideOff{grid-template-columns:1fr}
 #atlas.asideOff>aside{display:none}
 @media(max-width:700px){#atlas.asideOff{grid-template-rows:1fr}#asideToggle{top:120px}}
+
+/* 3D 여행 중에는 진행 띠를 숨겨 게임 글자를 가리지 않게 */
+body.leadGame #leadBar{display:none}
+body.leadGame #leadQR:not(.big){width:64px;bottom:auto;top:322px;right:26px;opacity:.9}
+body.leadGame #leadQR:not(.big) span{display:none}
