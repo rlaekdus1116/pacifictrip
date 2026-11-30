@@ -1,11 +1,15 @@
 // Distances use the same boat and buoy coordinates as the rendered lagoon.
-export const gates = [{x:-5,z:-23},{x:6,z:-53},{x:-3,z:-81}];
+// 출발점을 뒤로 물려 항로를 길게 했다. 부표 문은 8개, 마지막 문과 부두 위치는 그대로다.
+export const start = 124;
+export const gates = [{x:-4,z:96},{x:5,z:70},{x:-6,z:44},{x:3,z:18},{x:-7,z:-8},{x:6,z:-34},{x:-2,z:-58},{x:-3,z:-81}];
+// 처음에는 느리게, 문을 지날수록 빠르게
+const pace = gate => 4.4 + 5 * gate / (gates.length - 1);
 export const dock = {x:6,z:-93};
 export const gap = 4.4;
 const clamp = (value,low,high) => Math.max(low,Math.min(high,value));
 
 export function newRun() {
-  return {x:0,z:0,gate:0,score:0,hits:0,misses:0,phase:'ready',cooldown:0,
+  return {x:0,z:start,gate:0,score:0,hits:0,misses:0,phase:'ready',cooldown:0,
     feedback:'',feedbackTime:0,recoil:0,slow:false,canDock:false};
 }
 
@@ -37,7 +41,7 @@ export function stepRun(run,dt,steer) {
   }
   run.x=clamp(run.x+steer*dt*11,-19,19);
   const target=gates[run.gate];
-  run.z-=dt*(target?(run.slow?3.1:7.1):3.5);
+  run.z-=dt*(target?pace(run.gate)*(run.slow?.45:1):3.5);
   if(!target) {
     run.canDock=Math.abs(run.x-dock.x)<=2.25 && run.z<=dock.z+4.2 && run.z>=dock.z-1.1;
     if(run.z<dock.z-1.1) return retry(run,false,0);

@@ -11,7 +11,7 @@ export function enterLagoon(renderer, arrive, restoreSize){
       <button id="pace" aria-pressed="false">천천히</button><button id="moor" hidden>정박</button>
       <button id="starboard" aria-label="오른쪽으로 조종">▶</button></div>
     <div class="pilotPanel"><section><small>투발루 · 푸나푸티</small><h2>부표 사이로, 마누네 부두까지</h2>
-      <p>배는 앞으로 나아가. 좌우로 조종해서 부표 사이를 세 번 지나가 봐.</p><button id="launchPilot">출항하기</button></section></div>
+      <p>배는 앞으로 나아가. 좌우로 조종해서 부표 사이를 여덟 번 지나가 봐. 처음엔 천천히 가다가 점점 빨라져.</p><button id="launchPilot">출항하기</button></section></div>
   </section>`);
   const dialog=document.getElementById('dialog'),view=document.getElementById('helmView');
   dialog.classList.add('fieldDialog');
@@ -78,8 +78,8 @@ export function enterLagoon(renderer, arrive, restoreSize){
     const post=new T.Mesh(box,dockMat);post.position.set(dock.x+side*2.3,1.15,-95);post.scale.set(.28,2.1,.28);scene.add(post);
   }
   // Thin, broken highlights on the lagoon make forward movement visible.
-  for(let i=0;i<72;i++){
-    const xx=Math.sin(i*43.25)*27,zz=-106+(i*13.17)%114;
+  for(let i=0;i<150;i++){
+    const xx=Math.sin(i*43.25)*27,zz=-106+(i*13.17)%240;
     make(box,i%2?0x51b9ba:0x81cdca,xx,.018,zz,.7+(i%6)*.32,.025,.05);
   }
   let run=newRun(),frame,closed=false,prev=performance.now(),impact=0,pulse=0,pulseDir=0;
@@ -113,11 +113,11 @@ export function enterLagoon(renderer, arrive, restoreSize){
     if(!moor(run))return;
     clear();keys.hidden=true;hint.hidden=true;panel.hidden=false;
     panel.innerHTML='<section><small>푸나푸티 부두</small><h2>정박 성공!</h2><p></p><button data-action="land">배에서 내려 마누 만나기</button><button class="again" data-action="again">다시 도전</button></section>';
-    panel.querySelector('p').textContent=run.score+'점 · 부표 통과 3회 · 충돌 '+run.hits+'회';
+    panel.querySelector('p').textContent=run.score+'점 · 부표 통과 '+gates.length+'회 · 충돌 '+run.hits+'회';
     panel.querySelector('[data-action="again"]').onclick=launch;
     panel.querySelector('[data-action="land"]').onclick=()=>{clean();arrive()};
     const title='푸나푸티 항해',record=tripState.notes.find(n=>n.title===title);
-    const result='부표 3곳 통과 · 정박 성공 · '+run.score+'점 · 충돌 '+run.hits+'회';
+    const result='부표 '+gates.length+'곳 통과 · 정박 성공 · '+run.score+'점 · 충돌 '+run.hits+'회';
     if(record)record.text=result;else tripState.notes.push({title,text:result});
     saveTrip();
   }
@@ -179,9 +179,9 @@ export function enterLagoon(renderer, arrive, restoreSize){
     if(run.z>-99)polygon([[4,.8,-108],[8,.8,-108],[8,.8,-95],[4,.8,-95]],'#a47945');
     for(let i=targets.length-1;i>=0;i--){
       const g=targets[i];if(g.z>run.z+3)continue;
-      const span=i===3?2.3:gap;
-      if(i===run.gate)polygon([[g.x-span,.1,g.z],[g.x+span,.1,g.z],[g.x+span,.1,g.z+(i===3?4:1)],[g.x-span,.1,g.z+(i===3?4:1)]],i===3?'#f6d76cbb':'#9bf3d6ab');
-      if(i===3)continue;
+      const last=i===gates.length,span=last?2.3:gap;
+      if(i===run.gate)polygon([[g.x-span,.1,g.z],[g.x+span,.1,g.z],[g.x+span,.1,g.z+(last?4:1)],[g.x-span,.1,g.z+(last?4:1)]],last?'#f6d76cbb':'#9bf3d6ab');
+      if(last)continue;
       for(const side of [-1,1]){
         const [x,y]=projected(g.x+side*gap,.4+.14*Math.sin(t*.002+i),g.z);
         const size=Math.max(2,Math.abs(projected(g.x+side*gap+.78,.4,g.z)[0]-x));
@@ -216,7 +216,7 @@ export function enterLagoon(renderer, arrive, restoreSize){
     impact=Math.max(0,impact-dt*1.8);
     const atDock=run.gate===gates.length,goal=targets[run.gate],delta=goal.x-run.x;
     const distance=Math.max(0,Math.round(run.z-goal.z));
-    text(count,atDock?'마을 부두':'부표 '+run.gate+' / 3');
+    text(count,atDock?'마을 부두':'부표 '+run.gate+' / '+gates.length);
     text(score,run.score+'점');
     const hits=find('#pilotHits');hits.hidden=!run.hits;if(run.hits)text(hits,'충돌 '+run.hits+'회');
     if(run.phase==='sailing'){
