@@ -1,5 +1,6 @@
 import {mountGallery,meeting} from './voices.js';
 const el = id => document.getElementById(id);
+const MIN_CHARS = 20; // 사진을 보고 쓰는 글의 최소 글자 수
 const safe = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const data = {
  shore:['해변에 남은 것','신발을 벗고 바다로 뛰어가려는데, 파도가 지나간 자리에 병과 플라스틱 조각이 남아 있어.','field/beach.webp','해양 쓰레기가 밀려온 해변','파도가 닿은 곳에 무엇이 남아 있는지 살펴봐.'],
@@ -23,9 +24,10 @@ export function investigate(stage,done,walkBetween=false,startId){
   const draft=journal[id] ||= {answer:''};
 
   openField(`<div class="fieldLayout diaryScene"><figure class="locationShot"><img src="${img}" alt="${caption}"></figure><section class="investigate"><small>${stage<4?'대보초':'투발루'} · 여행 일기</small><h2>${title}</h2><p>${story}</p><label for="observation">이 사진을 보고 든 생각을 자유롭게 적어 봐.</label><p id="lookAt" class="observationHint">${prompt}</p><textarea id="observation" aria-describedby="lookAt" maxlength="850"></textarea><button class="primary" id="saveField">수첩에 담고 계속</button></section></div>`);
-  mountGallery(id,el('dialogContent').querySelector('figure'));
   const input=el('observation'),save=el('saveField');input.value=draft.answer||'';
-  const refresh=()=>{save.disabled=!input.value.trim()};refresh();
+  /* 사진이 여러 장인 장면은 모두 넘겨 본 뒤에 다음으로 간다 */
+  let gallery;const refresh=()=>{const left=gallery&&!draft.finished&&gallery.seen()<gallery.total;const n=input.value.trim().length,short=!draft.finished&&n<MIN_CHARS;save.disabled=left||short||!n;save.textContent=left?'사진 '+gallery.total+'장을 모두 넘겨 봐 ('+gallery.seen()+'/'+gallery.total+')':short?MIN_CHARS+'자 이상 써 봐 ('+n+'/'+MIN_CHARS+')':'수첩에 담고 계속'};
+  gallery=mountGallery(id,el('dialogContent').querySelector('figure'),()=>refresh());refresh();
   input.oninput=()=>{draft.answer=input.value;saveTrip();refresh()};
   save.onclick=()=>{draft.finished=true;delete draft.choice;const note={title,text:input.value.trim()};const prior=tripState.notes.find(n=>n.title===title);
    if(prior)prior.text=note.text;else tripState.notes.push(note);

@@ -4,21 +4,22 @@ const stories = {
  turtle:[['field/bite.webp','먹이로 착각해 비닐을 입에 문 거북'],['field/turtle.webp','비닐에 다가가는 거북'],['photos/nature-3.webp','대보초에서 헤엄치는 바다거북']],
  reef:[['field/white-coral.webp','하얗게 변한 산호와 색이 남은 산호'],['photos/nature-2.webp','대보초에서 촬영한 산호 백화'],['photos/nature-0.webp','다양한 색의 산호 군락']]
 };
-export function mountGallery(id,figure){
+export function mountGallery(id,figure,onSeen){
  const photos=stories[id];if(!photos)return;
- let current=0;
+ let current=0;const seen=new Set();
  const image=figure.querySelector('img');
  const controls=document.createElement('div');controls.className='seaGallery';
  controls.innerHTML='<button type="button" aria-label="이전 장면">‹</button><span aria-live="polite"></span><button type="button" aria-label="다음 장면">›</button>';
  figure.append(controls);
  function paint(change){
   current=(current+change+photos.length)%photos.length;
-  const [src,caption]=photos[current];image.src=src;image.alt=caption;
+  const [src,caption]=photos[current];image.src=src;image.alt=caption;seen.add(current);if(change)onSeen?.();
   controls.querySelector('span').textContent=(current+1)+' / '+photos.length+'　'+caption;
  }
  const [prev,next]=controls.querySelectorAll('button');prev.onclick=()=>paint(-1);next.onclick=()=>paint(1);
  let start;figure.ontouchstart=e=>start=e.changedTouches[0].clientX;figure.ontouchend=e=>{const delta=e.changedTouches[0].clientX-start;if(Math.abs(delta)>45)paint(delta<0?1:-1)};
  figure.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();paint(e.key==='ArrowRight'?1:-1)}};paint(0);
+ return {seen:()=>seen.size,total:photos.length};
 }
 import {pictures as evidence} from './photo-scenes.js';
 export function meeting(open,done,entry){
