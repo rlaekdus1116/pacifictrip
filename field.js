@@ -1,4 +1,5 @@
 import {mountGallery,meeting} from './voices.js';
+import {hasPlay,play} from './hands-on.js';
 const el = id => document.getElementById(id);
 const MIN_CHARS = 20; // 사진을 보고 쓰는 글의 최소 글자 수
 const safe = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -22,6 +23,8 @@ export function investigate(stage,done,walkBetween=false,startId){
   const id=ids[index],[title,story,img,caption,prompt]=data[id];
   if(id==='council'){meeting(openField,done);return}
   const draft=journal[id] ||= {answer:''};
+  /* 사진을 보기 전에 먼저 직접 해 본다 (한 번만) */
+  if(hasPlay(id)&&!draft.played&&!draft.finished){play(id,openField,()=>{draft.played=true;saveTrip();render()});return}
 
   openField(`<div class="fieldLayout diaryScene"><figure class="locationShot"><img src="${img}" alt="${caption}"></figure><section class="investigate"><small>${stage<4?'대보초':'투발루'} · 여행 일기</small><h2>${title}</h2><p>${story}</p><label for="observation">이 사진을 보고 든 생각을 자유롭게 적어 봐.</label><p id="lookAt" class="observationHint">${prompt}</p><textarea id="observation" aria-describedby="lookAt" maxlength="850"></textarea><button class="primary" id="saveField">수첩에 담고 계속</button></section></div>`);
   const input=el('observation'),save=el('saveField');input.value=draft.answer||'';
