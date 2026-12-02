@@ -1,8 +1,4 @@
-/* 투발루 섬에서 직접 해 보는 활동 — 사진을 보고 글을 쓰기 전에 먼저 한다.
-   home  : 물이 차오르기 전에 물건을 선반에 올리기
-   water : 한 방울씩 떨어지는 물을 받아, 모자란 물을 어디에 쓸지 정하기
-   garden: 토란 뿌리를 살펴 짠물 피해가 어디서부터인지 찾기
-   결과는 여행 수첩(notes)에 남아 교사 화면에서도 보인다. */
+import { defendHouse, harvestTaro } from './island-games.js';
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const note = (title, text) => { const old = tripState.notes.find(n => n.title === title); if (old) old.text = text; else tripState.notes.push({ title, text }); saveTrip(); };
 const alive = node => node.isConnected && document.getElementById('dialog').open;
@@ -15,33 +11,9 @@ function frame(open, kicker, title, lead) {
 }
 function finishButton(foot, done) { const b = el('button', 'primary', '사진으로 자세히 보기'); b.onclick = done; foot.replaceChildren(b); b.focus({ preventScroll: true }); }
 
-/* ── 마누의 집: 물이 차오른다 ── */
 function home(open, done) {
-  const ui = frame(open, '투발루 · 마누의 집', '물이 들어온다! 무엇부터 올릴까', '물건을 눌러 선반에 올려. 한 번에 하나씩만 들 수 있어서 전부 지키기는 어려워.');
-  const things = [['신발', 4], ['쌀자루', 10], ['책가방', 17], ['라디오', 25], ['사진첩', 33], ['이불', 41]];
-  ui.stage.classList.add('room');
-  const shelf = el('div', 'shelf'); shelf.append(el('span', null, '높은 선반'));
-  const water = el('div', 'tide'), start = el('button', 'primary startHand', '시작');
-  ui.stage.append(shelf, water, start);
-  const tiles = things.map(([name, height], i) => { const b = el('button', 'thing', name); b.style.left = (6 + i * 15.5) + '%'; b.style.bottom = height + '%'; b.dataset.h = height; b.disabled = true; ui.stage.append(b); return b; });
-  let level = 0, busy = false, last = 0, running = false;
-  const saved = [], wet = [];
-  tiles.forEach(b => b.onclick = () => {
-    if (busy || !running || b.classList.contains('wet')) return;
-    busy = true; b.classList.add('carry'); b.disabled = true;
-    setTimeout(() => { if (!alive(b)) return; b.classList.remove('carry'); b.classList.add('safe'); b.style.left = ''; b.style.bottom = ''; shelf.append(b); saved.push(b.textContent); busy = false; }, 2200);
-  });
-  function tick(t) {
-    if (!alive(water)) return;
-    level = Math.min(52, level + (t - last) / 1000 * 4.5); last = t; water.style.height = level + '%';
-    tiles.forEach(b => { if (!b.classList.contains('safe') && !b.classList.contains('carry') && !b.classList.contains('wet') && level > Number(b.dataset.h) + 4) { b.classList.add('wet'); b.disabled = true; wet.push(b.textContent); } });
-    if (saved.length + wet.length < things.length) { requestAnimationFrame(tick); return; }
-    running = false;
-    ui.lead.textContent = wet.length ? '지킨 것 ' + saved.length + '개, 젖은 것 ' + wet.length + '개(' + wet.join(', ') + '). 마누네 가족은 큰 만조 때마다 이 일을 해.' : '모두 올렸어! 그래도 마누네 가족은 큰 만조 때마다 이 일을 되풀이해.';
-    note('마누의 집 · 물건 올리기', '선반에 올린 것: ' + (saved.join(', ') || '없음') + ' / 젖은 것: ' + (wet.join(', ') || '없음'));
-    finishButton(ui.foot, done);
-  }
-  start.onclick = () => { start.remove(); tiles.forEach(b => b.disabled = false); running = true; last = performance.now(); requestAnimationFrame(tick); };
+  const ui = frame(open, '투발루 · 마누의 집', '만조가 닥친 골목', '물이 새는 곳을 눌러 모래주머니를 쌓아. 30초 동안 몇 번 막을 수 있을까?');
+  defendHouse(ui, result => { note('마누의 집 · 침수 방어', result); finishButton(ui.foot, done); });
 }
 
 /* ── 빗물통: 한 방울씩 ── */
@@ -86,24 +58,9 @@ function water(open, done) {
   }
 }
 
-/* ── 토란밭: 뿌리 살펴보기 ── */
 function garden(open, done) {
-  const ui = frame(open, '투발루 · 토란밭', '토란 뿌리를 살펴보자', '토란을 하나씩 눌러 뿌리가 괜찮은지 봐. 왼쪽이 바다 쪽이야.');
-  ui.stage.classList.add('taroField');
-  ui.stage.append(el('span', 'seaSide', '바다 쪽'), el('span', 'landSide', '섬 안쪽'));
-  const grid = el('div', 'taroGrid'); ui.stage.append(grid);
-  const salty = [1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0]; let checked = 0;
-  salty.forEach(bad => {
-    const b = el('button', 'taro'); b.setAttribute('aria-label', '토란 뿌리 살펴보기'); grid.append(b);
-    b.onclick = () => {
-      if (b.disabled) return; b.disabled = true; b.classList.add(bad ? 'salt' : 'fine'); b.textContent = bad ? '짠물' : '건강'; checked++;
-      if (checked < salty.length) { ui.lead.textContent = '살펴본 토란 ' + checked + ' / ' + salty.length; return; }
-      const n = salty.filter(Boolean).length;
-      ui.lead.textContent = salty.length + '포기 중 ' + n + '포기의 뿌리가 짠물에 상했어. 바다 쪽 줄부터 번지고 있어. 바닷물이 땅속으로 스며든 거야.';
-      note('토란밭 · 뿌리 살펴보기', salty.length + '포기 중 ' + n + '포기가 짠물 피해 (바다 쪽부터)');
-      finishButton(ui.foot, done);
-    };
-  });
+  const ui = frame(open, '투발루 · 토란밭', '장터가 닫히기 전에', '60초 안에 토란 12포기를 캐서 장터에 팔아. 바구니에는 네 포기까지 담을 수 있어.');
+  harvestTaro(ui, result => { note('토란밭 · 수확과 판매', result); finishButton(ui.foot, done); });
 }
 
 /* ── 고르고 이유 쓰기 (떠날까 남을까 · 땅이 잠겨도 나라일까) ── */

@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.js';
-import {gates,dock,gap,newRun,stepRun,moor} from './lagoon-course.js';
+import {gates,dock,gap,boatSpeed,newRun,stepRun,moor} from './lagoon-course.js';
 
 // The final approach is local to Funafuti. Use the game's existing WebGL context.
 export function enterLagoon(renderer, arrive, restoreSize){
@@ -217,7 +217,7 @@ export function enterLagoon(renderer, arrive, restoreSize){
     const atDock=run.gate===gates.length,goal=targets[run.gate],delta=goal.x-run.x;
     const distance=Math.max(0,Math.round(run.z-goal.z));
     text(count,atDock?'마을 부두':'부표 '+run.gate+' / '+gates.length);
-    text(score,run.score+'점');
+    text(score,run.score+'점 · '+boatSpeed(run).toFixed(1)+' m/s');
     const hits=find('#pilotHits');hits.hidden=!run.hits;if(run.hits)text(hits,'충돌 '+run.hits+'회');
     if(run.phase==='sailing'){
       pace.hidden=atDock;moorButton.hidden=!atDock;moorButton.disabled=!run.canDock;
