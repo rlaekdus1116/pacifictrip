@@ -1,0 +1,30 @@
+dialog.fieldDialog:has(.islandArcade){width:min(1080px,98vw,calc(142dvh - 115px));max-width:98vw;padding:0;max-height:98dvh;background:#0e2e31;border:1px solid #4f7770;color:#f8f2d9;overflow:auto;border-radius:19px}
+.fieldDialog:has(.islandArcade)>.close{background:#284c4c;color:#ffedc7;border:0;top:9px;right:8px}
+.islandArcade{color:#fff5d8;background:#103c3d;font-family:system-ui,sans-serif}
+.arcTop,.arcControls,.arcEnd{display:flex;align-items:center;gap:14px}
+.arcTop{background:linear-gradient(115deg,#173f3b,#153133);padding:10px 54px 10px 20px}
+.arcTop>div:first-child{flex:1}.arcTop h2{margin:0;color:#fff8d6;font-size:clamp(18px,2.1vw,26px);line-height:1.15}
+.arcTop small,.arcOverlay section>small{display:block;font-size:11px;font-weight:850;color:#9bd8bd;letter-spacing:.07em}
+.arcTime,.arcScore{min-width:68px;font-variant-numeric:tabular-nums}.arcTime b,.arcScore b{font-size:clamp(17px,2.2vw,24px)}
+.arcTime.urgent b{color:#ffa16f}.arcScore b{color:#ffdc8a}
+.arcBoard{position:relative;isolation:isolate;aspect-ratio:1080/640;overflow:hidden;touch-action:none;background:#72aca3}
+.arcBoard canvas,.arcTargets,.arcOverlay{position:absolute;inset:0;width:100%;height:100%}
+.arcTargets{pointer-events:none}.arcPoint{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;touch-action:none;background:transparent!important;border:0!important;box-shadow:none!important;width:9.4%;height:13%;min-width:38px;min-height:32px;padding:0!important;border-radius:40%}
+.arcPoint.wall,.arcPoint.depot,.arcPoint.market{width:13%;height:18%}.arcPoint:focus-visible{outline:3px dashed #fff3ab}
+.arcOverlay{z-index:2;display:flex;align-items:center;padding:clamp(12px,3vw,34px);box-sizing:border-box;background:linear-gradient(90deg,#0a232566 5%,transparent 84%)}
+.arcOverlay section{width:min(385px,68%);box-sizing:border-box;padding:clamp(12px,2.2vw,25px);border-radius:18px;border:1px solid #769489;background:#143b39f5;box-shadow:0 8px 26px #203d4540}
+.arcOverlay h3{font-size:clamp(23px,3.7vw,45px);letter-spacing:-.06em;line-height:1.12;margin:7px 0;color:#fff5cf}
+.arcOverlay p,.arcOverlay ol{font-size:clamp(12px,1.45vw,16px);line-height:1.5;color:#e0ead8;margin:9px 0}
+.arcOverlay ol{padding-left:1.35em}.arcOverlay li::marker{color:#ffc878;font-weight:900}
+.islandArcade button:not(.arcPoint){border:1px solid #628779;border-radius:11px;min-height:42px;padding:6px 15px;background:#285954;color:#fff4d7;font-weight:800;touch-action:manipulation}
+.islandArcade button.arcGo,.islandArcade button.arcAction{background:#ffce73;color:#2b3425;border-color:#ffd695}
+.islandArcade button:disabled{opacity:.62}.arcOverlay .arcGo{margin-top:5px}
+.arcControls{background:#143c39;padding:10px 16px;min-height:55px;box-sizing:border-box}
+.arcRead{flex:1;min-width:0}.arcRead span,.arcRead strong{display:block}.arcRead strong{color:#ffe4a2;font-size:15px}.arcRead span{color:#deeadc;font-size:13px;margin-top:2px}
+.arcGauge{position:absolute;pointer-events:none;left:26%;right:26%;bottom:3%;background:#163d36ec;border:1px solid #a7bf98;border-radius:12px;padding:7px 13px;color:#fff4d6;text-align:center;font-size:13px}.arcGauge div{position:relative;height:12px;margin:4px 0;background:#c27858;border-radius:5px}
+.arcGauge i,.arcGauge em,.arcGauge strong{position:absolute;top:0;height:100%}.arcGauge i{left:50%;width:43%;background:#7fbd64}.arcGauge em{left:65%;width:16%;background:#c0e97d}.arcGauge strong{width:4px;height:18px;top:-3px;background:#fff;box-shadow:0 0 3px #192c28}.arcGauge small{font-size:11px}
+.arcTotal{font-size:24px;color:#ffcd77}.arcEnd{gap:7px}.arcEnd .arcGo{margin:0}
+.islandArcade [hidden]{display:none!important}
+@media(max-width:560px) and (orientation:portrait){dialog.fieldDialog:has(.islandArcade){width:98vw}.arcBoard{aspect-ratio:1.2}.arcOverlay section{width:85%}.arcControls{gap:5px;padding:8px}.arcTop{gap:6px;padding-left:10px}.arcRead span{font-size:12px}.arcTime,.arcScore{min-width:47px}.islandArcade button:not(.arcPoint){padding:5px 9px}.arcPoint.plant{min-width:32px}}
+.islandArcade button.arcSound{font-size:11px;background:transparent;color:#c4ddce;min-height:32px;padding:3px 7px}
+@media(max-width:560px){.islandArcade button.arcSound{max-width:42px;line-height:1.1}}

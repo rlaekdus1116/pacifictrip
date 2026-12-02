@@ -30,6 +30,13 @@ export function investigate(stage,done,walkBetween=false,startId){
   if(hasPlay(id)&&!draft.played&&!draft.finished){play(id,openField,()=>{draft.played=true;saveTrip();render()});return}
 
   openField(`<div class="fieldLayout diaryScene"><figure class="locationShot"><img src="${img}" alt="${caption}"></figure><section class="investigate"><small>${stage<4?'대보초':'투발루'} · 여행 일기</small><h2>${title}</h2><p>${story}</p><label for="observation">이 사진을 보고 든 생각을 자유롭게 적어 봐.</label><p id="lookAt" class="observationHint">${prompt}</p><textarea id="observation" aria-describedby="lookAt" maxlength="850"></textarea><button class="primary" id="saveField">수첩에 담고 계속</button></section></div>`);
+  if (id === 'home' || id === 'garden') {
+    const replay = document.createElement('button');
+    replay.type = 'button';
+    replay.textContent = id === 'home' ? '만조 방어 다시 도전' : '토란 수확 다시 도전';
+    replay.onclick = () => play(id, openField, render);
+    el('dialogContent').querySelector('.investigate').append(replay);
+  }
   const input=el('observation'),save=el('saveField');input.value=draft.answer||'';
   /* 사진이 여러 장인 장면은 모두 넘겨 본 뒤에 다음으로 간다 */
   let gallery;const refresh=()=>{const left=gallery&&!draft.finished&&gallery.seen()<gallery.total;const n=input.value.trim().length,short=!draft.finished&&n<MIN_CHARS;save.disabled=left||short||!n;save.textContent=left?'사진 '+gallery.total+'장을 모두 넘겨 봐 ('+gallery.seen()+'/'+gallery.total+')':short?MIN_CHARS+'자 이상 써 봐 ('+n+'/'+MIN_CHARS+')':'수첩에 담고 계속'};

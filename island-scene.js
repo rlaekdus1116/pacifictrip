@@ -1,132 +1,121 @@
-// An orthographic tabletop scene. Draw solid faces back to front so tablets
-// without WebGL get the same scene and the same touch target positions.
-export const zones = [-4, 0, 4];
-export const plots = Array.from({length:12}, (_, i) => ({
-  x: (i % 4 - 1.5) * 2.6, z: Math.floor(i / 4) * 2.5 - 2
-}));
+import { plants, quay, depot, gaps } from './island-round.js';
 
-export function landscape(canvas, farm) {
-  const ctx = canvas.getContext('2d');
-  let scaleX, scaleY, width, height;
-  function project([x,y,z]) {
-    return [width * .5 + (x + z * .13) * scaleX, height * .57 + (.61*z - .91*y - .065*x) * scaleY];
+const W=1000,H=1000*640/1080,unit=W/19;
+const elevation=15/Math.hypot(16,15),vertical=16/Math.hypot(16,15);
+export const project=(x,y,z=0)=>[W/2+unit*x,H/2-unit*(y*elevation+z*vertical)];
+export const unproject=(px,py)=>({x:(px-W/2)/unit,y:(H/2-py)/(unit*elevation)});
+export const boardSize={w:W,h:H};
+export async function loadIsland(farm){
+  const tiles=['bag','leaves','tuber',...['00','01','02','10','11','12'].map(k=>'runner'+k)];
+  const names=[farm?'garden':'harbor','pieces'];
+  const images=Object.fromEntries(await Promise.all(names.map(async name=>{
+    const im=new Image();im.src=new URL('./art/island/'+name+'.webp',import.meta.url);
+    await im.decode();return [name,im];
+  })));
+  tiles.forEach((name,i)=>images[name]=i*128);
+  return images;
+}
+const tau=Math.PI*2;
+export function drawIsland(canvas,images,model,t){
+  const s=model.s, c=canvas.getContext('2d'),farm=s.farm;
+  const width=Math.max(1,Math.round(canvas.clientWidth*Math.min(devicePixelRatio,1.5)));
+  const height=Math.max(1,Math.round(canvas.clientHeight*Math.min(devicePixelRatio,1.5)));
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+  c.setTransform(width/W,0,0,height/H,0,0);c.drawImage(images[farm?'garden':'harbor'],0,0,W,H);
+  function ellipse(x,y,rx,ry,color){c.fillStyle=color;c.beginPath();c.ellipse(x,y,rx,ry,0,0,tau);c.fill()}
+  function marker(x,y,r,col,phase=0){
+    c.save();c.strokeStyle=col;c.lineWidth=3;c.setLineDash([7,4]);c.lineDashOffset=-phase*12;
+    c.beginPath();c.ellipse(x,y,r,r*.49,0,0,tau);c.stroke();c.restore()
   }
-  function draw(state, seconds) {
-    width = canvas.clientWidth; height = canvas.clientHeight;
-    if (!width || !height) return;
-    const ratio = Math.min(devicePixelRatio || 1, 1.6);
-    if (canvas.width !== Math.round(width*ratio) || canvas.height !== Math.round(height*ratio)) {
-      canvas.width = Math.round(width*ratio); canvas.height = Math.round(height*ratio);
-    }
-    scaleX = width/16; scaleY = height/9.75;
-    ctx.setTransform(ratio,0,0,ratio,0,0);
-    const sky = ctx.createLinearGradient(0,0,0,height);
-    sky.addColorStop(0,'#cff2e5'); sky.addColorStop(.4,'#79d8cc'); sky.addColorStop(1,'#298b9e');
-    ctx.fillStyle=sky; ctx.fillRect(0,0,width,height);
-    const faces=[];
-    function face(points,color,layer=0) {
-      const depth=points.reduce((s,[x,y,z])=>s-.13*x+.67*y+z,0)/points.length;
-      faces.push({points,color,depth:depth+layer});
-    }
-    function box(x,y,z,w,h,d,palette,layer=0) {
-      const l=x-w/2,r=x+w/2,b=z-d/2,f=z+d/2,t=y+h;
-      face([[l,y,b],[l,y,f],[l,t,f],[l,t,b]],palette[2],layer);
-      face([[l,y,f],[r,y,f],[r,t,f],[l,t,f]],palette[1],layer);
-      face([[l,t,b],[r,t,b],[r,t,f],[l,t,f]],palette[0],layer);
-    }
-    function leaf(x,y,z,a,length,breadth,color,back) {
-      const dx=Math.cos(a),dz=Math.sin(a);
-      const tip=[x+dx*length,y+.18,z+dz*length];
-      const mid=[x+dx*length*.48,y+.36,z+dz*length*.48];
-      for (const side of [-1,1]) face([[x,y,z],mid,tip,[mid[0]-dz*breadth*side,y+.19,mid[2]+dx*breadth*side]],side<0?color:back);
-    }
-    const sand=['#f5dc9d','#d3aa73','#b98e63'], wood=['#fbd3a0','#b87c53','#8e624a'];
-    box(0,-.48,.15,13,.52,10,sand,-18);
-    for(let i=0;i<36;i++){
-      const x=(i*1.87)%18-9,z=(i*3.33)%16-8;
-      if(Math.abs(x)<6.7 && Math.abs(z)<5.4)continue;
-      const drift=Math.sin(seconds*1.4+i)*.28;
-      face([[x+drift,-.3,z],[x+.64+drift,-.3,z],[x+.82+drift,-.3,z+.08],[x+.18+drift,-.3,z+.08]],'#d1f2df',-25);
-    }
-    function hut(x,z,market){
-      box(x,0,z,3.15,1.55,1.75,market?wood:['#ffeac0','#ffda9c','#cda77c']);
-      box(x-.75,.14,z+.9,.6,1.12,.07,['#76523c','#76523c','#533e31']);
-      box(x+.6,.71,z+.91,.79,.56,.09,['#eaf5eb','#4c8693','#386475']);
-      for(let i=0;i<8;i++){
-        const l=x-1.9+i*.475,r=l+.48;
-        const col=market?(i%2?'#fff0bf':'#de6550'):'#b85e51';
-        face([[l,1.56,z+1.25],[r,1.56,z+1.25],[r,2.45,z],[l,2.45,z]],col,1);
-        face([[l,2.45,z],[r,2.45,z],[r,1.56,z-1.2],[l,1.56,z-1.2]],market?col:'#d98160',.4);
+  function badge(x,y,text,fill='#183e43',fg='#fff4cf',font=16){
+    c.font='bold '+font+'px system-ui,sans-serif';const w=c.measureText(text).width+18;
+    c.fillStyle=fill;c.beginPath();c.roundRect(x-w/2,y-font-3,w,font+10,8);c.fill();
+    c.fillStyle=fg;c.textAlign='center';c.fillText(text,x,y);c.textAlign='left'
+  }
+  function sprite(name,x,y,size,bob=0,flip=false){
+    c.save();c.translate(x,y+bob);c.scale(flip?-1:1,1);
+    // Sprite camera is centred 0.76 m above the ground.
+    c.drawImage(images.pieces,images[name],0,128,128,-size*.5,-size*(.5+.76*vertical/2.45),size,size);c.restore();
+  }
+  const objects=[];
+  const put=(y,draw)=>objects.push({y,draw});
+  // Moving sun glints on the lagoon.
+  for(let i=0;i<38;i++){
+    const x=(i*163.4+t*7)%W,y=H-24+(i%6)*4+Math.sin(i+t)*3;
+    ellipse(x,y,4+(i%4)*2,1,'rgba(225,255,244,'+(.18+.12*Math.sin(t+i))+')')
+  }
+  if(farm){
+    plants.forEach((p,i)=>{const [x,y]=project(p.x,p.y,.18);
+      put(p.y,()=>{
+        if(s.crop[i].picked){ellipse(x,y,13,5,'#73563f');ellipse(x+4,y-2,5,2,'#98785b');return}
+        ellipse(x,y+1,23,7,'#564e424d');
+        if(s.focus===i || s.goal?.i===i)marker(x,y,29,'#ffed9e',t);
+        const lean=s.focus===i&&model.pulling?s.pull:0;
+        sprite('leaves',x+Math.sin(t*25)*lean*2,y,unit*2.6,Math.sin(t*1.6+i)*1.3-lean*12)
+      })
+    });
+    const [mx,my]=project(quay.x,quay.y);
+    marker(mx,my,29,s.basket.length?'#fff18e':'#f4e6be',t);
+    badge(mx,my-86,'장터','#593d32','#fff0bd');
+    if(s.elapsed>16){
+      const amount=s.elapsed>36?2:1;
+      for(let j=0;j<amount;j++){
+        const [fx,fy]=project(-4.9+j*.42,-3.35+j*.5);
+        for(let k=0;k<6;k++)ellipse(fx+k*9,fy+Math.sin(k+t)*2,8,2,'#dcf2df96');
       }
     }
-    hut(farm?3.8:2.6,-4.6,farm);
-    if(!farm)hut(-2.4,-4.2,false);
-    for(const x of [-5.8,5.9]){
-      box(x,0,-3.4,.25,2.35,.28,wood);
-      for(let j=0;j<7;j++)leaf(x,2.35,-3.4,j*.9+seconds*.012,1.35,.32,'#52965f','#2d785d');
-    }
-    function tuber(x,y,z,small){
-      const w=small ? .19 : .31,h=small ? .38 : .58;
-      const center=[x,y+h/2,z];
-      const ring=Array.from({length:7},(_,j)=>[x+Math.cos(j*.898)*w,center[1],z+Math.sin(j*.898)*w]);
-      for(let j=0;j<7;j++){
-        const pair=[ring[j],ring[(j+1)%7]];
-        face([...pair,[x,y+h,z]],['#d9a779','#cea077','#b58462'][j%3]);
-        face([...pair,[x,y,z]],'#8e604c');
-      }
-    }
-    // Timber shutters, stilts, a bench and a slatted counter give the huts scale.
-    const hx=farm?3.8:2.6;
-    for(const dx of [-1.35,1.35])box(hx+dx,0,-3.3,.13,1.55,.13,wood);
-    for(let j=0;j<5;j++)box(hx+.6,.75+j*.105,-3.65,.78,.035,.05,wood);
-    box(hx,.45,-3.22,2.9,.15,.65,wood);
-    if(farm){
-      for(let i=0;i<4;i++)tuber(hx-.75+i*.4,.55,-3.16,false);
-      const travel=state.departed==null?0:Math.min(1,(performance.now()-state.departed)/1600);
-      const bx=5.45-travel*1.65,bz=3.8-travel*6.7;
-      box(bx,.04,bz,1.28,.42,.84,['#eec887','#a66e41','#b38355']);
-      for(let i=0;i<(state.load||0);i++)tuber(bx-.32+(i%2)*.51,.4,bz+(i<2?-.17:.15),false);
-      if(state.reveal && performance.now()<state.reveal.until){
-        const p=plots[state.reveal.index];
-        tuber(p.x,.45,p.z,state.reveal.bad);
-      }
-    }
-    if(farm){
-      for(let row=0;row<3;row++)box(0,.02,-2+row*2.5,10.7,.2,1.85,['#986e50','#745137','#7d593f'],-4);
-      plots.forEach(({x,z},i)=>{
-        if(state.picked[i]){
-          box(x,.21,z,.85,.035,.48,['#5d4639','#78573e','#78573e']);return;
+  }else{
+    const [dx,dy]=project(depot.x,depot.y);
+    marker(dx,dy,35,'#fff4bd',t);badge(dx,dy-28,'포대 창고','#514331');
+    const wave=s.attacks[s.waveIndex];
+    gaps.forEach((p,i)=>{
+      const [x,y]=project(p.x,p.y);
+      const threat=wave?.threats.find(v=>v.lane===i);
+      const warn=threat&&wave.at-s.elapsed<=4.8;
+      marker(x,y,41,warn?'#ff9c58':'#fff2c7',t);
+      for(let j=0;j<s.wall[i];j++)sprite('bag',x+(j?12:-7),y-j*8,unit*2.28);
+      if(warn){
+        const distance=Math.min(1,(wave.at-s.elapsed)/4.8);
+        const wy=y+distance*115+4;
+        const volume=c.createLinearGradient(0,wy-7,0,wy+27);
+        volume.addColorStop(0,'#b2f5e6');volume.addColorStop(.23,'#5acac6');volume.addColorStop(.62,'#298ba8');volume.addColorStop(1,'#63bfbd26');
+        c.beginPath();for(let k=-64;k<=64;k+=4){
+          const crest=wy+Math.sin(k*.052+t*2.8)*4+Math.pow(Math.abs(k)/64,2)*6;
+          if(k===-64)c.moveTo(x+k,crest);else c.lineTo(x+k,crest)
         }
-        for(let j=0;j<5;j++){
-          const a=j*1.26+i*.6;
-          box(x+Math.cos(a)*.15,.19,z+Math.sin(a)*.15,.07,.49,.08,wood);
-          leaf(x,.68,z,a+.06*Math.sin(seconds+i),.87,.37,'#69a851','#368359');
+        c.quadraticCurveTo(x+70,wy+32,x+35,wy+29);c.quadraticCurveTo(x,wy+24,x-53,wy+30);c.closePath();c.fillStyle=volume;c.fill();
+        for(let k=0;k<4;k++){
+          c.beginPath();c.moveTo(x-58,wy+k*4);
+          for(let d=-58;d<=58;d+=4)c.lineTo(x+d,wy+k*4+Math.sin(d*.065+t*3)*3);
+          c.strokeStyle=['#439fbd','#6edbd6','#b4f7e7','#f3ffeb'][k];c.lineWidth=6-k*.7;c.stroke()
         }
-      });
-    }else{
-      const tide=state.ended ? .87 : .1+state.elapsed/30*.65;
-      box(0,-.1,3.5,12.6,tide,3.2,['#63c9c4','#328da5','#49acb6'],-3);
-      if (state.ended) {
-        box(0,.03,-1.25,10.9,.13,4.9,['#80cfca','#409dab','#359da6'],-3);
+        badge(x,wy+26,'물살 ×'+threat.power,'#8a3d30','#fff3d8',14)
       }
-      zones.forEach((x,i)=>{
-        box(x,.02,.8,3.65,.32,1.5,['#d9bc91','#ac8863','#bf9972']);
-        if (!state.open[i]) {
-          for(let j=0;j<3;j++)box(x+(j-1)*.92,.34,.8,.9,.42,.73,sand);
-          box(x,.76,.8,1.5,.31,.65,sand);
-        } else {
-          for(let j=0;j<5;j++){
-            const z=1.9-((seconds*1.9+j*.58)%3.3);
-            box(x+Math.sin(j*4)*.55,.34,z,.58,.06,.43,['#a2f4e8','#77d9dd','#71d1dc']);
-          }
-        }
-      });
-    }
-    faces.sort((a,b)=>a.depth-b.depth);
-    for(const {points,color} of faces){
-      ctx.beginPath(); points.forEach((p,i)=>{const [x,y]=project(p);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});
-      ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=.6;ctx.stroke();
+      badge(x,y-37,['서쪽','가운데','동쪽'][i]+' '+s.wall[i]+'/2',warn?'#913e32':'#25544e','#fff6cb',14);
+      if(s.damage[i]){
+        for(let k=0;k<4;k++)ellipse(x+Math.sin(k*3)*13,y-39-k*13,25-k*2+Math.min(5,s.damage[i]),6,'#66b8bb90');
+      }
+    });
+    for(const h of s.hits){
+      const [x,y]=project(gaps[h.lane].x,gaps[h.lane].y),age=s.elapsed-h.at;
+      for(let j=0;j<17;j++){const a=j*2.399;ellipse(x+Math.cos(a)*age*63,y-12-age*(1.5-age)*65+Math.sin(a)*age*22,3.7-age,4.8-age,'#edfff3')}
     }
   }
-  return {draw,project};
+  if(s.goal){const [x,y]=project(s.goal.x,s.goal.y);marker(x,y,12,'#fffce5',t)}
+  put(s.y-.12,()=>{
+    const [x,y]=project(s.x,s.y,.09),step=s.moving?1+Math.floor(t*(s.elapsed<s.dashUntil?13:8))%2:0;
+    ellipse(x,y+1,19,7,'#35413840');
+    sprite('runner'+(s.dy>.25?1:0)+step,x,y,unit*2.73,s.moving?-Math.abs(Math.sin(t*10))*3:Math.sin(t*2)*.8,s.dx<0);
+    const n=farm?s.basket.length:s.bags;
+    if(n)sprite(farm?'tuber':'bag',x+14,y-10,unit*1.35);
+    if(s.focus!==null && model.pulling)marker(x,y+4,18+s.pull*9,'#ffe799',t);
+  });
+  objects.sort((a,b)=>b.y-a.y);for(const obj of objects)obj.draw();
+  for(const f of s.fx){
+    const age=s.elapsed-f.at;if(age>1.24)continue;
+    const [x,y]=project(f.x,f.y,.8);c.save();c.globalAlpha=Math.min(1,2*(1.25-age));
+    if(['salt','root'].includes(f.kind)&&farm)sprite('tuber',x,y-20-age*28,83);
+    badge(x,y-36-age*20,f.text,f.kind==='salt'?'#875146':'#16574a');
+    c.restore()
+  }
 }
