@@ -19,15 +19,29 @@ function home(open, done) {
 /* ── 빗물통: 한 방울씩 ── */
 function water(open, done) {
   const ui = frame(open, '투발루 · 빗물통', '한 방울씩 떨어지는 물 받기', '20초 동안 떨어지는 물방울을 눌러 받아 봐.');
-  ui.stage.classList.add('tank');
-  const spout = el('div', 'spout'), cup = el('div', 'cupCount', '받은 물 0컵'), clock = el('div', 'handClock', '20'), start = el('button', 'primary startHand', '시작');
-  ui.stage.append(spout, cup, clock, start);
-  let cups = 0, left = 20, timer, dripper;
+  ui.stage.classList.add('rainTank');
+  const spout = el('div', 'spout'), cup = el('div', 'cupCount'), clock = el('div', 'handClock', '20'), start = el('button', 'primary startHand', '시작');
+  /* 받은 물이 눈에 보이게: 물통이 차오르고, 받을 때마다 +1컵이 뜬다 */
+  const barrel = el('div', 'barrel'), fill = el('i'); barrel.append(fill, el('span', null, '물통'));
+  ui.stage.append(spout, barrel, cup, clock, start);
+  let cups = 0, missed = 0, left = 20, timer, dripper;
+  const count = () => { cup.replaceChildren(el('b', null, '받은 물 ' + cups + '컵'), el('small', null, '놓친 물 ' + missed + '방울')); fill.style.height = Math.min(100, cups / 18 * 100) + '%'; };
+  count();
+  function pop(x, y, text, cls) {
+    const f = el('span', 'dropFx ' + cls, text); f.style.left = x + 'px'; f.style.top = y + 'px';
+    f.onanimationend = () => f.remove(); ui.stage.append(f);
+  }
   function drip() {
     if (!alive(spout)) return;
     const d = el('button', 'drop'); d.setAttribute('aria-label', '물방울 받기'); d.style.left = (30 + Math.random() * 40) + '%';
-    d.onpointerdown = () => { cups++; cup.textContent = '받은 물 ' + cups + '컵'; d.remove(); };
-    d.onanimationend = () => d.remove(); ui.stage.append(d);
+    d.onpointerdown = e => {
+      e.preventDefault(); if (d.dataset.got) return; d.dataset.got = '1';
+      const box = ui.stage.getBoundingClientRect(), r = d.getBoundingClientRect();
+      cups++; count(); pop(r.left - box.left + r.width / 2, r.top - box.top, '+1컵', 'got');
+      cup.classList.remove('bump'); void cup.offsetWidth; cup.classList.add('bump'); d.remove();
+    };
+    d.onanimationend = () => { if (!d.dataset.got && alive(d)) { const box = ui.stage.getBoundingClientRect(), r = d.getBoundingClientRect(); missed++; count(); pop(r.left - box.left + r.width / 2, box.height - 34, '놓쳤어', 'miss'); } d.remove(); };
+    ui.stage.append(d);
   }
   start.onclick = () => {
     start.remove(); drip(); dripper = setInterval(drip, 1150);
